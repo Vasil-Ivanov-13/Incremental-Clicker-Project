@@ -3,9 +3,9 @@ using System.Security.Claims;
 
 namespace WebProject.Controllers
 {
-    public abstract class StartController : Controller
+    public abstract class BaseController : Controller
     {
-        protected string userId => 
+        protected string UserId => 
             User.FindFirstValue(ClaimTypes.NameIdentifier) ?? throw new InvalidOperationException("No logged in user found.");
 
 

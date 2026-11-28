@@ -4,7 +4,7 @@ using WebProject.Services.Interfaces;
 using WebProject.ViewModels;
 namespace WebProject.Controllers
 {
-    public class ShopController : StartController
+    public class ShopController : BaseController
     {
         private readonly IShopService shopService;
         private readonly IPlayerService playerService;
@@ -22,7 +22,7 @@ namespace WebProject.Controllers
         [HttpGet]
         public IActionResult CraftWeapon()
         {
-            if (!playerService.UserHasCharacter(userId))
+            if (!playerService.UserHasCharacter(UserId))
             {
                 return RedirectToAction("Index");
             }
@@ -38,7 +38,7 @@ namespace WebProject.Controllers
                 return View(model);
             }
 
-            if (!shopService.CraftWeapon(userId, model))
+            if (!shopService.CraftWeapon(UserId, model))
             {
                 ModelState.AddModelError(string.Empty, "Not enough gold, or you already have a weapon.");
                 return View(model);
@@ -51,7 +51,7 @@ namespace WebProject.Controllers
         [HttpGet]
         public IActionResult CraftArmour()
         {
-            if (!playerService.UserHasCharacter(userId))
+            if (!playerService.UserHasCharacter(UserId))
             {
                 return RedirectToAction("Index");
             }
@@ -67,7 +67,7 @@ namespace WebProject.Controllers
                 return View(model);
             }
 
-            if (!shopService.CraftArmour(userId, model))
+            if (!shopService.CraftArmour(UserId, model))
             {
                 ModelState.AddModelError(string.Empty, "Not enough gold, or you already have armor.");
                 return View(model);
@@ -77,9 +77,10 @@ namespace WebProject.Controllers
             return RedirectToAction("PlayerDetails","Player");
         }
         [Authorize]
+        [HttpPost]
         public IActionResult UpgradeDamage()
         {
-            if (!shopService.BuyDamageUpgrade(userId))
+            if (!shopService.BuyDamageUpgrade(UserId))
             {
                 TempData["Error"] = "Not enough gold.";
             }
@@ -87,9 +88,10 @@ namespace WebProject.Controllers
             return RedirectToAction("Index");
         }
         [Authorize]
+        [HttpPost]
         public IActionResult UpgradeHealth()
         {
-            if (!shopService.BuyHealthUpgrade(userId))
+            if (!shopService.BuyHealthUpgrade(UserId))
             {
                 TempData["Error"] = "Not enough gold.";
             }
@@ -100,7 +102,7 @@ namespace WebProject.Controllers
         [HttpPost]
         public IActionResult RemoveWeapon()
         {
-            if (shopService.RemoveWeapon(userId))
+            if (shopService.RemoveWeapon(UserId))
             {
                 TempData["Success"] = "Weapon removed.";
             }
@@ -112,7 +114,7 @@ namespace WebProject.Controllers
         [HttpPost]
         public IActionResult RemoveArmour()
         {
-            if (shopService.RemoveArmour(userId))
+            if (shopService.RemoveArmour(UserId))
             {
                 TempData["Success"] = "Armour removed.";
             }

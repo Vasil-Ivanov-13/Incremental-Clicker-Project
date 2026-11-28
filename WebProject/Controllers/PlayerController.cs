@@ -5,7 +5,7 @@ using WebProject.ViewModels;
 
 namespace WebProject.Controllers
 {
-    public class PlayerController : StartController
+    public class PlayerController : BaseController
     {
         private readonly IPlayerService playerService;
         public PlayerController(IPlayerService playerService)
@@ -22,7 +22,7 @@ namespace WebProject.Controllers
         [HttpGet]
         public IActionResult CreatePlayer()
         {
-            if (playerService.UserHasCharacter(userId))
+            if (playerService.UserHasCharacter(UserId))
             {
                 return RedirectToAction("PlayerDetails");
             }
@@ -36,7 +36,7 @@ namespace WebProject.Controllers
         {
             if (!ModelState.IsValid) return View(model);
 
-            playerService.CreateCharacter(userId, model);
+            playerService.CreateCharacter(UserId, model);
 
             return RedirectToAction("Index");
         }
@@ -45,9 +45,9 @@ namespace WebProject.Controllers
         [HttpPost]
         public IActionResult RemovePlayer()
         {
-            if (playerService.UserHasCharacter(userId))
+            if (playerService.UserHasCharacter(UserId))
             {
-                playerService.RemoveCharacter(userId);
+                playerService.RemoveCharacter(UserId);
             }
             return RedirectToAction("CreatePlayer");
         }
@@ -57,20 +57,21 @@ namespace WebProject.Controllers
         [HttpGet]
         public IActionResult PlayerDetails()
         {
-            if (!playerService.UserHasCharacter(userId))
+            if (!playerService.UserHasCharacter(UserId))
             {
                 return RedirectToAction("CreatePlayer");
             }
 
-            PlayerStatsViewModel model = playerService.GetStatusPage(userId);
+            PlayerStatsViewModel model = playerService.GetStatusPage(UserId);
             return View(model);
         }
 
         [Authorize]
         [HttpPost]
         public IActionResult RenamePlayer(RenameViewModel model)
+            //TODO add validation and get method.
         {
-            if (playerService.UserHasCharacter(userId))
+            if (playerService.UserHasCharacter(UserId))
             {
                 if (!ModelState.IsValid)
                 {
@@ -78,7 +79,7 @@ namespace WebProject.Controllers
                     return RedirectToAction("PlayerDetails");
                 }
 
-                playerService.RenameCharacter(userId, model.NewName);
+                playerService.RenameCharacter(UserId, model.NewName);
                 TempData["Success"] = "Character renamed.";
 
                 

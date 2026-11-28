@@ -5,7 +5,7 @@ using WebProject.Services.Interfaces;
 
 namespace WebProject.Controllers
 {
-    public class GameScreenController : StartController
+    public class GameScreenController : BaseController
     {
         private readonly ICombatService combat;
         private readonly IPlayerService playerService;
@@ -22,18 +22,29 @@ namespace WebProject.Controllers
         }
 
         [Authorize]
+        [HttpGet]
+        //TODO see if get is the right method for this, maybe post is better.
         public IActionResult Combat()
         {
 
             
           
-            if (!playerService.UserHasCharacter(userId))
+            if (!playerService.UserHasCharacter(UserId))
             {
-                return RedirectToAction("CreatePlayer");
+                return RedirectToAction("CreatePlayer", "PlayerController");
             }
-            List<string> combatLog = combat.CombatLoop(userId);
+            List<string> combatLog = combat.CombatLoop(UserId);
 
             return View(combatLog);
+        }
+
+        public IActionResult CombatInstance()
+        {
+
+
+
+
+            return View();
         }
 
     }

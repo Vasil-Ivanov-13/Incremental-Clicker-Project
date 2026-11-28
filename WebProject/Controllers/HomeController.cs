@@ -4,7 +4,7 @@ using WebProject.ViewModels;
 
 namespace WebProject.Controllers
 {
-    public class HomeController : StartController
+    public class HomeController : BaseController
     {
         private readonly ILogger<HomeController> _logger;
 
