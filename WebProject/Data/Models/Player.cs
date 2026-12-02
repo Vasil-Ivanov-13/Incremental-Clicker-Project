@@ -20,9 +20,14 @@ public class Player
 
     [Required]
     public int Hitpoints { get; set; }
+    [Required]
+    public int BaseDamage { get; set; }
 
     [Required]
     public int Strength { get; set; } = 1;
+
+    [Required]
+    public int DamageReduction { get; set; } = 1;
 
     [Required]
     public int Level { get; set; } = 1;
