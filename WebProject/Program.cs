@@ -35,7 +35,7 @@ namespace WebProject
             builder.Services.AddControllersWithViews();
             builder.Services.AddScoped<IPlayerService, PlayerService>();
             builder.Services.AddScoped<ICombatService, CombatService>();
-            builder.Services.AddScoped<IShopService, ShopService>();
+           // builder.Services.AddScoped<IShopService, ShopService>();
 
             var app = builder.Build();
 

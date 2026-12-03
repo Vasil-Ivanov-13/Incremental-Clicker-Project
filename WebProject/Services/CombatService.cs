@@ -18,8 +18,8 @@ namespace WebProject.Services
             //List of strings to be represented in the view, something like a combat log.
             List<string> resultStringList = new List<string>();
             Player currentPlayer = dbContext.Players
-                    .Include(p => p.WeaponItem)
-                    .Include(p => p.ArmourItem)
+                    //.Include(p => p.WeaponItem)
+                    //.Include(p => p.ArmourItem)
                     .First(p => p.UserId == userId);
             int playerLevel = currentPlayer.Level;
             //check if there is an enemy at all.
@@ -31,10 +31,10 @@ namespace WebProject.Services
 
                 int? playerHitpoints = currentPlayer.Hitpoints;
 
-                if(currentPlayer.ArmourItem != null)
-                {
-                    playerHitpoints += currentPlayer.ArmourItem.HealthPoints;
-                }
+                //if(currentPlayer.ArmourItem != null)
+                //{
+                //    playerHitpoints += currentPlayer.ArmourItem.HealthPoints;
+                //}
 
                 string playerName = currentPlayer.Name;
                 
@@ -46,11 +46,11 @@ namespace WebProject.Services
 
                 int playerDamage = 0;
 
-                if (currentPlayer.WeaponItem != null)
-                {
-                    playerDamage = currentPlayer.WeaponItem.DamagePoints;
-                    playerStrength += currentPlayer.WeaponItem.StrengthModifier;
-                }
+               // if (currentPlayer.WeaponItem != null)
+               // {
+               //     playerDamage = currentPlayer.WeaponItem.DamagePoints;
+               //     playerStrength += currentPlayer.WeaponItem.StrengthModifier;
+               // }
 
                 //Player stats end
 

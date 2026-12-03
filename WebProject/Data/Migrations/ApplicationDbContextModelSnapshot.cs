@@ -248,7 +248,7 @@ namespace WebProject.Data.Migrations
                     b.HasIndex("PlayerId")
                         .IsUnique();
 
-                    b.ToTable("ArmourItems");
+                    b.ToTable("ArmourItems", (string)null);
                 });
 
             modelBuilder.Entity("WebProject.Data.Models.Enemy", b =>
@@ -273,7 +273,7 @@ namespace WebProject.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Enemies");
+                    b.ToTable("Enemies", (string)null);
                 });
 
             modelBuilder.Entity("WebProject.Data.Models.Player", b =>
@@ -316,7 +316,7 @@ namespace WebProject.Data.Migrations
                     b.HasIndex("UserId")
                         .IsUnique();
 
-                    b.ToTable("Players");
+                    b.ToTable("Players", (string)null);
                 });
 
             modelBuilder.Entity("WebProject.Data.Models.WeaponItem", b =>
@@ -346,7 +346,7 @@ namespace WebProject.Data.Migrations
                     b.HasIndex("PlayerId")
                         .IsUnique();
 
-                    b.ToTable("WeaponItems");
+                    b.ToTable("WeaponItems", (string)null);
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>

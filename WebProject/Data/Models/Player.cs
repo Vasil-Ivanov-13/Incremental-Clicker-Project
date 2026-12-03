@@ -41,8 +41,8 @@ public class Player
     [Required]
     [ForeignKey(nameof(User))]
     public string UserId { get; set; } = null!;
-    public virtual WeaponItem? WeaponItem { get; set; }
-    public virtual ArmourItem? ArmourItem { get; set; }
+    //public virtual WeaponItem? WeaponItem { get; set; }
+    //public virtual ArmourItem? ArmourItem { get; set; }
     public virtual ApplicationUser User { get; set; } = null!;
 
 }

@@ -51,8 +51,8 @@ namespace WebProject.Services
                 Name = model.Name,
                 CharacterType = model.CharacterClass,
                 UserId = userId,
-                ArmourItem = null,
-                WeaponItem = null,
+                //ArmourItem = null,
+                //WeaponItem = null,
                 Experience = 0,
                 Gold = 0,
                 Hitpoints = health,
@@ -72,17 +72,17 @@ namespace WebProject.Services
         public void RemoveCharacter(string userId)
         {
             Player currentPlayer = dbContext.Players.First(p => p.UserId == userId);
-            if(currentPlayer.WeaponItem != null)
-            {
-                dbContext.WeaponItems.Remove(currentPlayer.WeaponItem);
-            }
-
-            if(currentPlayer.ArmourItem != null)
-            {
-                dbContext.ArmourItems.Remove(currentPlayer.ArmourItem);
-            }
-            dbContext.Players.Remove(currentPlayer);
-            dbContext.SaveChanges();
+            //if(currentPlayer.WeaponItem != null)
+            //{
+            //    dbContext.WeaponItems.Remove(currentPlayer.WeaponItem);
+            //}
+            //
+            //if(currentPlayer.ArmourItem != null)
+            //{
+            //    dbContext.ArmourItems.Remove(currentPlayer.ArmourItem);
+            //}
+            //dbContext.Players.Remove(currentPlayer);
+            //dbContext.SaveChanges();
 
         }
 
@@ -97,8 +97,8 @@ namespace WebProject.Services
         public PlayerStatsViewModel GetStatusPage(string userId)
         {
             Player player = dbContext.Players
-        .Include(p => p.WeaponItem)
-        .Include(p => p.ArmourItem)
+        //.Include(p => p.WeaponItem)
+        //.Include(p => p.ArmourItem)
         .First(p => p.UserId == userId);
 
 
@@ -116,24 +116,24 @@ namespace WebProject.Services
                 }
             };
 
-            if (player.WeaponItem != null)
-            {
-                statusPage.Weapon = new ShowWeaponViewModel
-                {
-                    Name = player.WeaponItem.ItemName,
-                    WeaponDamage = player.WeaponItem.DamagePoints,
-                    WeaponStrength = player.WeaponItem.StrengthModifier
-                };
-            }
-
-            if (player.ArmourItem != null)
-            {
-                statusPage.Armour = new ShowArmourViewModel
-                {
-                    Name = player.ArmourItem.ItemName,
-                    ArmourHealth = player.ArmourItem.HealthPoints
-                };
-            }
+           // if (player.WeaponItem != null)
+           // {
+           //     statusPage.Weapon = new ShowWeaponViewModel
+           //     {
+           //         Name = player.WeaponItem.ItemName,
+           //         WeaponDamage = player.WeaponItem.DamagePoints,
+           //         WeaponStrength = player.WeaponItem.StrengthModifier
+           //     };
+           // }
+           //
+           // if (player.ArmourItem != null)
+           // {
+           //     statusPage.Armour = new ShowArmourViewModel
+           //     {
+           //         Name = player.ArmourItem.ItemName,
+           //         ArmourHealth = player.ArmourItem.HealthPoints
+           //     };
+           // }
 
             return statusPage;
         }

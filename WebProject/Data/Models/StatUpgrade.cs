@@ -6,12 +6,13 @@ namespace WebProject.Data.Models
     public class StatUpgrade
     {
         [Key]
-        public int StatUpgradeId { get; set; }
+        public int Id { get; set; }
 
         [Required]
         public string Name { get; set; } = null!;
         public int MaxLevel { get; set; } = 6;
         //Is minlevel requierd TODO
+        
         [Required]
         public StatEnums StatusToUpdate { get; set; } 
 
