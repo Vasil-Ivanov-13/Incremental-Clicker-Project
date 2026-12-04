@@ -23,6 +23,21 @@ namespace WebProject.Services
                 return result;
         }
 
+        public Player GetPlayer(string userId)
+        {
+            Player player = dbContext.Players.First(p => p.UserId == userId);
+            return player;
+        }
+
+        public List<Item> GetInventory(Player player)
+        {
+            List<Item> inventory = dbContext.PlayersItems
+                .Where(pi => pi.PlayerId == player.Id)
+                .Select(pi => pi.Item)
+                .ToList();
+            return inventory;
+        }
+
         public void CreateCharacter(string userId, CreatePlayerViewModel model)
         {
             int strength = 0;
@@ -99,6 +114,7 @@ namespace WebProject.Services
             Player player = dbContext.Players
         //.Include(p => p.WeaponItem)
         //.Include(p => p.ArmourItem)
+        
         .First(p => p.UserId == userId);
 
 

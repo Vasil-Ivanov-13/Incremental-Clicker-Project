@@ -224,33 +224,6 @@ namespace WebProject.Data.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
-            modelBuilder.Entity("WebProject.Data.Models.ArmourItem", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<int>("HealthPoints")
-                        .HasColumnType("int");
-
-                    b.Property<string>("ItemName")
-                        .IsRequired()
-                        .HasMaxLength(20)
-                        .HasColumnType("nvarchar(20)");
-
-                    b.Property<int>("PlayerId")
-                        .HasColumnType("int");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("PlayerId")
-                        .IsUnique();
-
-                    b.ToTable("ArmourItems", (string)null);
-                });
-
             modelBuilder.Entity("WebProject.Data.Models.Enemy", b =>
                 {
                     b.Property<int>("Id")
@@ -273,7 +246,52 @@ namespace WebProject.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Enemies", (string)null);
+                    b.ToTable("Enemies");
+                });
+
+            modelBuilder.Entity("WebProject.Data.Models.Item", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<double>("BaseCost")
+                        .HasColumnType("float");
+
+                    b.Property<double>("CostGrowth")
+                        .HasColumnType("float");
+
+                    b.Property<string>("ItemName")
+                        .IsRequired()
+                        .HasMaxLength(15)
+                        .HasColumnType("nvarchar(15)");
+
+                    b.Property<int>("ItemType")
+                        .HasColumnType("int");
+
+                    b.Property<int>("MaxLevel")
+                        .HasColumnType("int");
+
+                    b.Property<int>("PrimaryStat")
+                        .HasColumnType("int");
+
+                    b.Property<int>("PrimaryStatType")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SecondaryStat")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("SecondaryStatType")
+                        .HasColumnType("int");
+
+                    b.Property<double>("StatGrowth")
+                        .HasColumnType("float");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Items");
                 });
 
             modelBuilder.Entity("WebProject.Data.Models.Player", b =>
@@ -284,7 +302,13 @@ namespace WebProject.Data.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int>("BaseDamage")
+                        .HasColumnType("int");
+
                     b.Property<int>("CharacterType")
+                        .HasColumnType("int");
+
+                    b.Property<int>("DamageReduction")
                         .HasColumnType("int");
 
                     b.Property<int>("Experience")
@@ -316,10 +340,46 @@ namespace WebProject.Data.Migrations
                     b.HasIndex("UserId")
                         .IsUnique();
 
-                    b.ToTable("Players", (string)null);
+                    b.ToTable("Players");
                 });
 
-            modelBuilder.Entity("WebProject.Data.Models.WeaponItem", b =>
+            modelBuilder.Entity("WebProject.Data.Models.PlayersItems", b =>
+                {
+                    b.Property<int>("PlayerId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ItemId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CurrentLevel")
+                        .HasColumnType("int");
+
+                    b.HasKey("PlayerId", "ItemId");
+
+                    b.HasIndex("ItemId");
+
+                    b.ToTable("PlayersItems");
+                });
+
+            modelBuilder.Entity("WebProject.Data.Models.PlayersStatUpgrades", b =>
+                {
+                    b.Property<int>("PlayerId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("StatUpgradeId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CurrentLevel")
+                        .HasColumnType("int");
+
+                    b.HasKey("PlayerId", "StatUpgradeId");
+
+                    b.HasIndex("StatUpgradeId");
+
+                    b.ToTable("PlayersStatUpgrades");
+                });
+
+            modelBuilder.Entity("WebProject.Data.Models.StatUpgrade", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -327,26 +387,28 @@ namespace WebProject.Data.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("DamagePoints")
+                    b.Property<double>("BaseCost")
+                        .HasColumnType("float");
+
+                    b.Property<double>("CostGrowth")
+                        .HasColumnType("float");
+
+                    b.Property<int>("MaxLevel")
                         .HasColumnType("int");
 
-                    b.Property<string>("ItemName")
+                    b.Property<string>("Name")
                         .IsRequired()
-                        .HasMaxLength(20)
-                        .HasColumnType("nvarchar(20)");
+                        .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("PlayerId")
+                    b.Property<int>("StatusToUpdate")
                         .HasColumnType("int");
 
-                    b.Property<int>("StrengthModifier")
-                        .HasColumnType("int");
+                    b.Property<double>("UpgradeValue")
+                        .HasColumnType("float");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("PlayerId")
-                        .IsUnique();
-
-                    b.ToTable("WeaponItems", (string)null);
+                    b.ToTable("Upgrades");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -400,17 +462,6 @@ namespace WebProject.Data.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("WebProject.Data.Models.ArmourItem", b =>
-                {
-                    b.HasOne("WebProject.Data.Models.Player", "Player")
-                        .WithOne("ArmourItem")
-                        .HasForeignKey("WebProject.Data.Models.ArmourItem", "PlayerId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Player");
-                });
-
             modelBuilder.Entity("WebProject.Data.Models.Player", b =>
                 {
                     b.HasOne("WebProject.Data.Models.ApplicationUser", "User")
@@ -422,27 +473,47 @@ namespace WebProject.Data.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("WebProject.Data.Models.WeaponItem", b =>
+            modelBuilder.Entity("WebProject.Data.Models.PlayersItems", b =>
+                {
+                    b.HasOne("WebProject.Data.Models.Item", "Item")
+                        .WithMany()
+                        .HasForeignKey("ItemId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("WebProject.Data.Models.Player", "Player")
+                        .WithMany()
+                        .HasForeignKey("PlayerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Item");
+
+                    b.Navigation("Player");
+                });
+
+            modelBuilder.Entity("WebProject.Data.Models.PlayersStatUpgrades", b =>
                 {
                     b.HasOne("WebProject.Data.Models.Player", "Player")
-                        .WithOne("WeaponItem")
-                        .HasForeignKey("WebProject.Data.Models.WeaponItem", "PlayerId")
+                        .WithMany()
+                        .HasForeignKey("PlayerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("WebProject.Data.Models.StatUpgrade", "StatUpgrade")
+                        .WithMany()
+                        .HasForeignKey("StatUpgradeId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Player");
+
+                    b.Navigation("StatUpgrade");
                 });
 
             modelBuilder.Entity("WebProject.Data.Models.ApplicationUser", b =>
                 {
                     b.Navigation("Player");
-                });
-
-            modelBuilder.Entity("WebProject.Data.Models.Player", b =>
-                {
-                    b.Navigation("ArmourItem");
-
-                    b.Navigation("WeaponItem");
                 });
 #pragma warning restore 612, 618
         }

@@ -1,56 +1,86 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using WebProject.Data.Enums;
 using WebProject.Data.Models;
 using WebProject.Services.Interfaces;
+using WebProject.ViewModels;
 
 namespace WebProject.Services
 {
     public class CombatService : ICombatService
     {
         private readonly WebProjectDbContext dbContext;
-        
+        private readonly PlayerService playerService;
+        private readonly ItemHelperService itemHelper;
         public CombatService(WebProjectDbContext context)
         {
             this.dbContext = context;
-           
+            this.playerService = new PlayerService(context);
+            this.itemHelper = new ItemHelperService(context);
         }
         public List<string> CombatLoop(string userId)
         {
             //List of strings to be represented in the view, something like a combat log.
             List<string> resultStringList = new List<string>();
-            Player currentPlayer = dbContext.Players
-                    //.Include(p => p.WeaponItem)
-                    //.Include(p => p.ArmourItem)
-                    .First(p => p.UserId == userId);
+            Player currentPlayer = playerService.GetPlayer(userId);
             int playerLevel = currentPlayer.Level;
             //check if there is an enemy at all.
+            List<InventoryItemViewModel> inventory = itemHelper.GetInventory(currentPlayer);
+
+
             if (dbContext.Enemies.Any(e => e.IsAlive))
             {
                 //Player stats start                
-
-                
-
-                int? playerHitpoints = currentPlayer.Hitpoints;
-
-                //if(currentPlayer.ArmourItem != null)
-                //{
-                //    playerHitpoints += currentPlayer.ArmourItem.HealthPoints;
-                //}
-
                 string playerName = currentPlayer.Name;
-                
                 int playerExperience = currentPlayer.Experience;
-          
-                
+                double playerHitpoints = currentPlayer.Hitpoints;
+                double playerStrength = currentPlayer.Strength;
+                double playerArmour = currentPlayer.DamageReduction;
+                double playerDamage = currentPlayer.BaseDamage;
+                foreach (InventoryItemViewModel item in inventory)
+                {
+                    if(item == null)
+                    {
+                        continue;
+                    }
+                    
+                    switch (item.PrimaryStatType)
+                    {
+                        case StatEnums.BaseDamage:
+                            playerDamage += item.PrimaryStat;
+                            break;
+                        case StatEnums.Strength:
+                            playerStrength += item.PrimaryStat;
+                            break;
+                        case StatEnums.Hitpoints:
+                            playerHitpoints += item.PrimaryStat;
+                            break;
+                        case StatEnums.DamageReduction:
+                            playerArmour += item.PrimaryStat;
+                            break;
+                            default:
+                            break;
 
-                int playerStrength = currentPlayer.Strength;
+                    }
+                    switch (item.SecondaryStatType)
+                    {
+                        case StatEnums.BaseDamage:
+                            playerDamage += item.SecondaryStat;
+                            break;
+                        case StatEnums.Strength:
+                            playerStrength += item.SecondaryStat;
+                            break;
+                        case StatEnums.Hitpoints:
+                            playerHitpoints += item.SecondaryStat;
+                            break;
+                        case StatEnums.DamageReduction:
+                            playerArmour += item.SecondaryStat;
+                            break;
+                        default:
+                            break;
 
-                int playerDamage = 0;
+                    }
+                }
 
-               // if (currentPlayer.WeaponItem != null)
-               // {
-               //     playerDamage = currentPlayer.WeaponItem.DamagePoints;
-               //     playerStrength += currentPlayer.WeaponItem.StrengthModifier;
-               // }
 
                 //Player stats end
 
@@ -72,13 +102,13 @@ namespace WebProject.Services
                 //Enemy stats end
 
                 //Combat loop start
-                int playerInstanceDamage = 0;
+                double playerInstanceDamage = 0;
 
                 while (true)
                 {
                     playerInstanceDamage = playerDamage + PlayerDealDamage(playerStrength);
                     
-                    enemyHitpoints -= playerInstanceDamage;
+                    enemyHitpoints -= (int)playerInstanceDamage;
 
                     resultStringList.Add($"Enemy was dealt {playerInstanceDamage} damage by {playerName}.");
                     
@@ -159,9 +189,9 @@ namespace WebProject.Services
 
             
         }
-        private int PlayerDealDamage(int strength)
+        private double PlayerDealDamage(double strength)
         {
-            int damage = 0;
+            double damage = 0;
             for (int i = 0; i < strength; i++)
             {
                 damage += Random.Shared.Next(1, 7);
@@ -172,9 +202,9 @@ namespace WebProject.Services
             return damage;
         }
 
-        private Enemy GenerateEnemy(int playerLevel, int iterator)
+        private Enemy GenerateEnemy(double playerLevel, double iterator)
         {
-            int enemyLevel = Random.Shared.Next(1, playerLevel + iterator);
+            int enemyLevel = Random.Shared.Next(1, (int)(playerLevel + iterator));
             Enemy genEnemy = new()
             {
                 Level = enemyLevel,
