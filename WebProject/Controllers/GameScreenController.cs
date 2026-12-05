@@ -22,7 +22,7 @@ namespace WebProject.Controllers
         }
 
         [Authorize]
-        [HttpGet]
+        [HttpPost]
         //TODO see if get is the right method for this, maybe post is better.
         public IActionResult Combat()
         {

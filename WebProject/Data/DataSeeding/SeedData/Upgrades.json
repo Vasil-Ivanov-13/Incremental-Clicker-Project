@@ -1,0 +1,36 @@
+[
+  {
+    "Name": "Health Upgrade",
+    "MaxLevel": 6,
+    "StatusToUpdate": "Hitpoints",
+    "BaseCost": 20,
+    "CostGrowth": 1.15,
+    "UpgradeValue": 2
+  },
+  {
+    "Name": "Base Damage Upgrade",
+    "MaxLevel": 6,
+    "StatusToUpdate": "BaseDamage",
+    "BaseCost": 20,
+    "CostGrowth": 1.15,
+    "UpgradeValue": 1
+  },
+  {
+    "Name": "Strength Upgrade",
+    "MaxLevel": 6,
+    "StatusToUpdate": "Strength",
+    "BaseCost": 20,
+    "CostGrowth": 1.15,
+    "UpgradeValue": 1
+  },
+  {
+    "Name": "Damage Reduction Upgrade",
+    "MaxLevel": 6,
+    "StatusToUpdate": "DamageReduction",
+    "BaseCost": 20,
+    "CostGrowth": 1.15,
+    "UpgradeValue": 2
+  }
+
+    
+]

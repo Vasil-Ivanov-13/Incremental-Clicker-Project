@@ -19,12 +19,14 @@ namespace WebProject.Services
         }
         public List<string> CombatLoop(string userId)
         {
-            //List of strings to be represented in the view, something like a combat log.
+            
             List<string> resultStringList = new List<string>();
             Player currentPlayer = playerService.GetPlayer(userId);
             int playerLevel = currentPlayer.Level;
-            //check if there is an enemy at all.
             List<InventoryItemViewModel> inventory = itemHelper.GetInventory(currentPlayer);
+            // Taking inventory of the best player items' stats for combat calculations.
+            //TODO add upgrades in a similar way and think about moving this process to a helper method.
+            //check if there is an enemy at all.
 
 
             if (dbContext.Enemies.Any(e => e.IsAlive))

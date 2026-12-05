@@ -1,0 +1,98 @@
+[
+  {
+    "ItemName": "Rusty Spoon",
+    "ItemType": "Weapon",
+    "BaseCost": 20,
+    "CostGrowth": 1.15,
+    "MaxLevel": 6,
+    "PrimaryStat": 2,
+    "StatGrowth": 0.5,
+    "PrimaryStatType": "BaseDamage",
+    "SecondaryStat": 0,
+    "SecondaryStatType": null
+  },
+  {
+    "ItemName": "Silver Fork",
+    "ItemType": "Weapon",
+    "BaseCost": 40,
+    "CostGrowth": 1.15,
+    "MaxLevel": 6,
+    "PrimaryStat": 4,
+    "StatGrowth": 0.5,
+    "PrimaryStatType": "BaseDamage",
+    "SecondaryStat": 0,
+    "SecondaryStatType": null
+  },
+  {
+    "ItemName": "Butter Knife",
+    "ItemType": "Weapon",
+    "BaseCost": 80,
+    "CostGrowth": 1.15,
+    "MaxLevel": 6,
+    "PrimaryStat": 6,
+    "StatGrowth": 0.5,
+    "PrimaryStatType": "BaseDamage",
+    "SecondaryStat": 1,
+    "SecondaryStatType": "Strength"
+  },
+  {
+    "ItemName": "Bread Knife",
+    "ItemType": "Weapon",
+    "BaseCost": 160,
+    "CostGrowth": 1.15,
+    "MaxLevel": 6,
+    "PrimaryStat": 9,
+    "StatGrowth": 1.5,
+    "PrimaryStatType": "BaseDamage",
+    "SecondaryStat": 2,
+    "SecondaryStatType": "Strength"
+  },
+  {
+    "ItemName": "Chef's Apron",
+    "ItemType": "Armour",
+    "BaseCost": 50,
+    "CostGrowth": 1.15,
+    "MaxLevel": 6,
+    "PrimaryStat": 20,
+    "StatGrowth": 0.5,
+    "PrimaryStatType": "Hitpoints",
+    "SecondaryStat": 0,
+    "SecondaryStatType": null
+  },
+  {
+    "ItemName": "ForthNace Jacket",
+    "ItemType": "Armour",
+    "BaseCost": 100,
+    "CostGrowth": 1.15,
+    "MaxLevel": 6,
+    "PrimaryStat": 40,
+    "StatGrowth": 0.5,
+    "PrimaryStatType": "Hitpoints",
+    "SecondaryStat": 10,
+    "SecondaryStatType": "DamageReduction"
+  },
+  {
+    "ItemName": "Bling Ring",
+    "ItemType": "Ring",
+    "BaseCost": 100,
+    "CostGrowth": 1.15,
+    "MaxLevel": 6,
+    "PrimaryStat": 4,
+    "StatGrowth": 0.5,
+    "PrimaryStatType": "BaseDamage",
+    "SecondaryStat": 10,
+    "SecondaryStatType": "Hitpoints"
+  },
+  {
+    "ItemName": "Pimp Ring",
+    "ItemType": "Ring",
+    "BaseCost": 200,
+    "CostGrowth": 1.15,
+    "MaxLevel": 6,
+    "PrimaryStat": 5,
+    "StatGrowth": 0.5,
+    "PrimaryStatType": "Strength",
+    "SecondaryStat": 10,
+    "SecondaryStatType": "DamageReduction"
+  }
+]
