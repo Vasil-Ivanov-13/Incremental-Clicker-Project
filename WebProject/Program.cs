@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using WebProject.Data.DataSeeding;
 using WebProject.Data.Models;
 using WebProject.Services;
 using WebProject.Services.Interfaces;
@@ -38,6 +39,14 @@ namespace WebProject
            // builder.Services.AddScoped<IShopService, ShopService>();
 
             var app = builder.Build();
+
+            using (var scope = app.Services.CreateScope())
+            {
+                var services = scope.ServiceProvider;
+                WebProjectDbContext context = services.GetRequiredService<WebProjectDbContext>();
+                context.Database.Migrate();
+                DbSeeder.SeedDataAsync(context).Wait();
+            }
 
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
