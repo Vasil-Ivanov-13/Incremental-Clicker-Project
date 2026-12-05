@@ -1,29 +1,11 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
-@{
-    @using (Html.BeginForm("CraftWeapon", "Shop", FormMethod.Get))
-    {
-        <button type="submit" class="btn btn">Craft Weapon</button>
-    }
-    using (Html.BeginForm("CraftArmour", "Shop", FormMethod.Get))
-    {
-        <button type="submit" class="btn btn">Craft Armor</button>
-    }
-    using (Html.BeginForm("UpgradeDamage", "Shop", FormMethod.Post))
-    {
-        <button type="submit" class="btn btn">Buy Damage</button>
-    }
-    using (Html.BeginForm("UpgradeHealth", "Shop", FormMethod.Post))
-    {
-        <button type="submit" class="btn btn">Buy Health</button>
-    }
-    @if (TempData["Error"] != null)
-    {
-        <div class="alert alert-danger">@TempData["Error"]</div>
-    }
-    @if (TempData["Success"] != null)
-    {
-        <div class="alert alert-success">@TempData["Success"]</div>
-    }
+﻿@model PlayerGoldViewModel
+@using WebProject.Data.Enums
+<div>
+    <h1>Welcome to the Shop District!</h1>
+    <p>Your current gold: @Model.Gold</p>
+</div>
+@foreach (var t in Enum.GetValues<ItemTypeEnums>())
+{
+    <a asp-action="ViewShop" asp-route-type="@t" 
+       class="btn btn-primary btn-lg m-2">@t</a>
 }

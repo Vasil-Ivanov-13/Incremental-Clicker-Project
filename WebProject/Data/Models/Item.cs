@@ -15,7 +15,7 @@ namespace WebProject.Data.Models
         public string ItemName { get; set; } = null!;
 
         public ItemTypeEnums ItemType { get; set; }
-        public double BaseCost { get; set; }
+        public int BaseCost { get; set; }
         public double CostGrowth { get; set; }
 
         public int MaxLevel { get; set; } = 6;

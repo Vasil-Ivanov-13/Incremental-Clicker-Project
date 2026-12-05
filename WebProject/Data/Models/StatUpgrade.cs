@@ -16,7 +16,7 @@ namespace WebProject.Data.Models
         [Required]
         public StatEnums StatusToUpdate { get; set; } 
 
-        public double BaseCost { get; set; }
+        public int BaseCost { get; set; }
 
         public double CostGrowth { get; set; }
 

@@ -1,4 +1,5 @@
-﻿using WebProject.ViewModels;
+﻿using WebProject.Data.Models;
+using WebProject.ViewModels;
 
 namespace WebProject.Services.Interfaces
 {
@@ -10,6 +11,7 @@ namespace WebProject.Services.Interfaces
         void RenameCharacter(string userId, string rename);
         PlayerStatsViewModel GetStatusPage(string userId);
 
+        Player GetPlayer(string userId);
 
 
     }

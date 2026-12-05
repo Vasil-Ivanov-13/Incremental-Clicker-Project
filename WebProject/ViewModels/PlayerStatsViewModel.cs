@@ -4,9 +4,9 @@
     {
         public ShowPlayerViewModel Player { get; set; } = null!;
 
-        public ShowWeaponViewModel? Weapon { get; set; }
+        public ShowItemViewModel? Weapon { get; set; }
 
-        public ShowArmourViewModel? Armour { get; set; }
+        
 
     }
 }

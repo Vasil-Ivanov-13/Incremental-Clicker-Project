@@ -9,9 +9,11 @@ namespace WebProject.Services
     public class PlayerService : IPlayerService
     {
         private readonly WebProjectDbContext dbContext;
+        private readonly ItemHelperService itemHelper;
         public PlayerService(WebProjectDbContext context)
         {
             this.dbContext = context;
+            this.itemHelper = new ItemHelperService(context);
         }
         public bool UserHasCharacter(string userId)
         {
@@ -29,14 +31,7 @@ namespace WebProject.Services
             return player;
         }
 
-        public List<Item> GetInventory(Player player)
-        {
-            List<Item> inventory = dbContext.PlayersItems
-                .Where(pi => pi.PlayerId == player.Id)
-                .Select(pi => pi.Item)
-                .ToList();
-            return inventory;
-        }
+
 
         public void CreateCharacter(string userId, CreatePlayerViewModel model)
         {
@@ -111,11 +106,11 @@ namespace WebProject.Services
 
         public PlayerStatsViewModel GetStatusPage(string userId)
         {
-            Player player = dbContext.Players
+            Player player = GetPlayer(userId);
         //.Include(p => p.WeaponItem)
         //.Include(p => p.ArmourItem)
         
-        .First(p => p.UserId == userId);
+        
 
 
             PlayerStatsViewModel statusPage = new()
@@ -124,11 +119,13 @@ namespace WebProject.Services
                 {
                     Name = player.Name,
                     CharacterClass = player.CharacterType,
-                    PlayerHealth = player.Hitpoints,
-                    PlayerStrength = player.Strength,
-                    PlayerLevel = player.Level,
-                    PlayerExperience = player.Experience,
-                    PlayerGold = player.Gold
+                    Health = player.Hitpoints,
+                    Strength = player.Strength,
+                    BaseDamage = player.BaseDamage,
+                    DamageReduction = player.DamageReduction,
+                    Level = player.Level,
+                    Experience = player.Experience,
+                    Gold = player.Gold
                 }
             };
 

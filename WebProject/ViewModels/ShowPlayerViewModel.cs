@@ -13,18 +13,23 @@ namespace WebProject.ViewModels
         public ClassEnums CharacterClass { get; set; }
 
         [Display(Name = "Health")]
-        public int PlayerHealth { get; set; }
+        public int Health { get; set; }
 
         [Display(Name = "Strength")]
-        public int PlayerStrength { get; set; }
-        
+        public int Strength { get; set; }
+
+        [Display(Name = "Base Damage")]
+        public int BaseDamage { get; set; }
+        [Display(Name = "Damage Reduction")]
+        public int DamageReduction { get; set; }
+
         [Display(Name = "Level")]
-        public int PlayerLevel { get; set; }
+        public int Level { get; set; }
 
         [Display(Name = "Experience")]
-        public int PlayerExperience { get; set; }
+        public int Experience { get; set; }
 
         [Display(Name = "Gold")]
-        public int PlayerGold { get; set; }
+        public int Gold { get; set; }
     }
 }

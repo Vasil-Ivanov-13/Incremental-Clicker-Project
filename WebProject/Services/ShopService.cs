@@ -1,18 +1,56 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using System.Numerics;
+using WebProject.Data.Enums;
 using WebProject.Data.Models;
 using WebProject.Services.Interfaces;
 using WebProject.ViewModels;
 using static WebProject.Common.EntityValidations;
 namespace WebProject.Services
 {
-    public class ShopService//: IShopService
+    public class ShopService : IShopService
     {
 
         private readonly WebProjectDbContext dbContext;
+        private readonly ItemHelperService itemHelper;
+
+        private readonly PlayerService playerService;
         public ShopService(WebProjectDbContext context)
         {
             this.dbContext = context;
+            this.itemHelper = new ItemHelperService(context);
+            this.playerService = new PlayerService(context);
         }
+
+        public List<ShopItemViewModel> ViewShop(string userId, ItemTypeEnums itemType)
+        {
+            Player player = playerService.GetPlayer(userId);
+            List<int> ownedItemIds = dbContext.PlayersItems
+                .Where(pi => pi.PlayerId == player.Id)
+                .Select(pi => pi.ItemId)
+                .ToList();
+            List<ShopItemViewModel> resultList = dbContext.Items
+                .Where(i => !ownedItemIds.Contains(i.Id) && i.ItemType == itemType)
+                .OrderBy(i => i.Id)
+                .Select(i => new ShopItemViewModel{
+                    Id = i.Id,
+                    Name = i.ItemName,
+                    BaseCost = i.BaseCost,
+                    PrimaryStat = i.PrimaryStat,
+                    PrimaryStatType = i.PrimaryStatType,
+                    SecondaryStat = i.SecondaryStat,
+                    SecondaryStatType = i.SecondaryStatType,
+                })
+
+
+
+
+                .ToList();
+
+            return resultList;
+           
+        }
+
+
         //TODO make methods for purchasing items and upgrades and upgrading them.
         // public bool BuyDamageUpgrade(string userId)
         // {

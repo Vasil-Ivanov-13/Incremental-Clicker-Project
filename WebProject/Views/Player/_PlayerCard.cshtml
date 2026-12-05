@@ -3,11 +3,13 @@
 <div class="card h-100">
     <div class="card-header">@Model.Name (@Model.CharacterClass)</div>
     <ul class="list-group list-group-flush">
-        <li class="list-group-item">@Html.DisplayNameFor(m => m.PlayerLevel): @Model.PlayerLevel</li>
-        <li class="list-group-item">@Html.DisplayNameFor(m => m.PlayerExperience): @Model.PlayerExperience</li>
-        <li class="list-group-item">@Html.DisplayNameFor(m => m.PlayerGold): @Model.PlayerGold</li>
-        <li class="list-group-item">@Html.DisplayNameFor(m => m.PlayerHealth): @Model.PlayerHealth</li>
-        <li class="list-group-item">@Html.DisplayNameFor(m => m.PlayerStrength): @Model.PlayerStrength</li>
+        <li class="list-group-item">@Html.DisplayNameFor(m => m.Level): @Model.Level</li>
+        <li class="list-group-item">@Html.DisplayNameFor(m => m.Experience): @Model.Experience</li>
+        <li class="list-group-item">@Html.DisplayNameFor(m => m.Gold): @Model.Gold</li>
+        <li class="list-group-item">@Html.DisplayNameFor(m => m.Health): @Model.Health</li>
+        <li class="list-group-item">@Html.DisplayNameFor(m => m.Strength): @Model.Strength</li>
+        <li class="list-group-item">@Html.DisplayNameFor(m => m.BaseDamage): @Model.BaseDamage</li>
+        <li class="list-group-item">@Html.DisplayNameFor(m => m.DamageReduction): @Model.DamageReduction</li>
     </ul>
     <div class="card-footer">
         <form asp-controller="Player" asp-action="RenamePlayer" method="post" class="d-flex gap-2 mb-2">

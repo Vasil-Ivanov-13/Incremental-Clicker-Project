@@ -14,7 +14,8 @@ namespace WebProject.Controllers
         {
             this.combat = combat;
             this.playerService = playerService;
-        }  
+        }
+        [Authorize]
         public IActionResult Index()
         {
             

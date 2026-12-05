@@ -4,7 +4,7 @@ namespace WebProject.ViewModels
 {
     public class InventoryItemViewModel
     {
-        public string Name { get; set; }
+        public string Name { get; set; } = null!;
         public int CurrentLevel { get; set; }
 
         public double PrimaryStat { get; set; }

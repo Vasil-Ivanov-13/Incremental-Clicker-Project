@@ -1,10 +1,12 @@
-﻿@model ShowArmourViewModel
+﻿@model ShowItemViewModel
 
 <div class="card h-100">
     <div class="card-header">Armour</div>
     <ul class="list-group list-group-flush">
         <li class="list-group-item">@Html.DisplayNameFor(m => m.Name): @Model.Name</li>
-        <li class="list-group-item">@Html.DisplayNameFor(m => m.ArmourHealth): @Model.ArmourHealth</li>
+        <li class="list-group-item">@Html.DisplayNameFor(m => m.ItemPrimaryStat): @Model.ItemPrimaryStat</li>
+        <li class="list-group-item">@Html.DisplayNameFor(m => m.ItemSecondaryStat): @Model.ItemSecondaryStat</li>
+        <li class="list-group-item">@Html.DisplayNameFor(m => m.CurrentLevel): @Model.CurrentLevel / @Model.MaxLevel</li>
     </ul>
     <div class="card-footer">
         <form asp-controller="Shop" asp-action="RemoveArmour" method="post" class="d-inline"
