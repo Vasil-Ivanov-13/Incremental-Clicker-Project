@@ -18,13 +18,16 @@ namespace WebProject.Controllers
         [Authorize]
         public IActionResult Index()
         {
-            
+            if (!playerService.UserHasCharacter(UserId))
+            {
+                return RedirectToAction("CreatePlayer", "Player");
+            }
             return View();
         }
 
         [Authorize]
         [HttpPost]
-        //TODO see if get is the right method for this, maybe post is better.
+        
         public IActionResult Combat()
         {
 
