@@ -257,8 +257,8 @@ namespace WebProject.Data.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<double>("BaseCost")
-                        .HasColumnType("float");
+                    b.Property<int>("BaseCost")
+                        .HasColumnType("int");
 
                     b.Property<double>("CostGrowth")
                         .HasColumnType("float");
@@ -387,8 +387,8 @@ namespace WebProject.Data.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<double>("BaseCost")
-                        .HasColumnType("float");
+                    b.Property<int>("BaseCost")
+                        .HasColumnType("int");
 
                     b.Property<double>("CostGrowth")
                         .HasColumnType("float");

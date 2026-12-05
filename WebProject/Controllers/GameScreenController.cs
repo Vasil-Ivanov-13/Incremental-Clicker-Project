@@ -32,7 +32,7 @@ namespace WebProject.Controllers
           
             if (!playerService.UserHasCharacter(UserId))
             {
-                return RedirectToAction("CreatePlayer", "PlayerController");
+                return RedirectToAction("CreatePlayer", "Player");
             }
             List<string> combatLog = combat.CombatLoop(UserId);
 

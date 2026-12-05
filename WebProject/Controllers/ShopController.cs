@@ -19,7 +19,10 @@ namespace WebProject.Controllers
         [HttpGet]
         public IActionResult Index()
         {
-
+            if (!playerService.UserHasCharacter(UserId))
+            {
+                return RedirectToAction("CreatePlayer", "Player");
+            }
             PlayerGoldViewModel model = new PlayerGoldViewModel { Gold = playerService.GetPlayer(UserId).Gold };
             return View(model);
         }
@@ -29,7 +32,7 @@ namespace WebProject.Controllers
         {
             if (!playerService.UserHasCharacter(UserId))
             {
-                return RedirectToAction("Index", "Home");
+                return RedirectToAction("CreatePlayer", "Player");
             }
             var model = shopService.ViewShop(UserId, itemType);
             return View(model);
