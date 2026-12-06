@@ -16,11 +16,11 @@ namespace WebProject.Data.Models
 
         public ItemTypeEnums ItemType { get; set; }
         public int BaseCost { get; set; }
-        public double CostGrowth { get; set; }
+        public int CostGrowth { get; set; }
 
         public int MaxLevel { get; set; } = 6;
         public int PrimaryStat { get; set; }
-        public double StatGrowth { get; set; }
+        public int StatGrowth { get; set; }
         public StatEnums PrimaryStatType { get; set; }
 
         public int SecondaryStat { get; set; }

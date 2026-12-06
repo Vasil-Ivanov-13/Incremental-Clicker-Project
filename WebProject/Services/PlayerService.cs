@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using System.Diagnostics;
 using WebProject.Data.Models;
 using WebProject.Services.Interfaces;
 using WebProject.ViewModels;
@@ -61,14 +62,11 @@ namespace WebProject.Services
                 Name = model.Name,
                 CharacterType = model.CharacterClass,
                 UserId = userId,
-                //ArmourItem = null,
-                //WeaponItem = null,
                 Experience = 0,
                 Gold = 0,
                 Hitpoints = health,
                 Level = 1,
-                Strength = strength
-
+                Strength = strength,
             };
 
             dbContext.Players.Add(player);
@@ -81,19 +79,7 @@ namespace WebProject.Services
         
         public void RemoveCharacter(string userId)
         {
-            Player currentPlayer = dbContext.Players.First(p => p.UserId == userId);
-            //if(currentPlayer.WeaponItem != null)
-            //{
-            //    dbContext.WeaponItems.Remove(currentPlayer.WeaponItem);
-            //}
-            //
-            //if(currentPlayer.ArmourItem != null)
-            //{
-            //    dbContext.ArmourItems.Remove(currentPlayer.ArmourItem);
-            //}
-            //dbContext.Players.Remove(currentPlayer);
-            //dbContext.SaveChanges();
-
+            throw new NotImplementedException();
         }
 
         public void RenameCharacter(string userId, string rename)
@@ -107,46 +93,14 @@ namespace WebProject.Services
         public PlayerStatsViewModel GetStatusPage(string userId)
         {
             Player player = GetPlayer(userId);
-        //.Include(p => p.WeaponItem)
-        //.Include(p => p.ArmourItem)
-        
-        
-
-
+            ShowPlayerViewModel equipPlayer = itemHelper.GetEquippedPlayerStats(player);
             PlayerStatsViewModel statusPage = new()
             {
-                Player = new ShowPlayerViewModel
-                {
-                    Name = player.Name,
-                    CharacterClass = player.CharacterType,
-                    Health = player.Hitpoints,
-                    Strength = player.Strength,
-                    BaseDamage = player.BaseDamage,
-                    DamageReduction = player.DamageReduction,
-                    Level = player.Level,
-                    Experience = player.Experience,
-                    Gold = player.Gold
-                }
+                Player = equipPlayer,
+                Inventory = itemHelper.GetInventory(player)
+
             };
 
-           // if (player.WeaponItem != null)
-           // {
-           //     statusPage.Weapon = new ShowWeaponViewModel
-           //     {
-           //         Name = player.WeaponItem.ItemName,
-           //         WeaponDamage = player.WeaponItem.DamagePoints,
-           //         WeaponStrength = player.WeaponItem.StrengthModifier
-           //     };
-           // }
-           //
-           // if (player.ArmourItem != null)
-           // {
-           //     statusPage.Armour = new ShowArmourViewModel
-           //     {
-           //         Name = player.ArmourItem.ItemName,
-           //         ArmourHealth = player.ArmourItem.HealthPoints
-           //     };
-           // }
 
             return statusPage;
         }

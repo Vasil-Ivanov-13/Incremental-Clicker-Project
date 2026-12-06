@@ -1,6 +1,7 @@
-﻿using Microsoft.EntityFrameworkCore;
-using WebProject.Data.Models;
+﻿using Microsoft.AspNetCore.Razor.TagHelpers;
+using Microsoft.EntityFrameworkCore;
 using WebProject.Data.Enums;
+using WebProject.Data.Models;
 using WebProject.ViewModels;
 
 namespace WebProject.Services
@@ -14,7 +15,7 @@ namespace WebProject.Services
         }
 
         
-        public List<InventoryItemViewModel> GetInventory(Player player)
+        public InventoryViewModel GetInventory(Player player)
         {
             List<InventoryItemViewModel> inventory = new();
 
@@ -28,11 +29,13 @@ namespace WebProject.Services
                 .Select(pi => new InventoryItemViewModel
                 {
                     Name = pi.Item.ItemName,
+                    ItemType = pi.Item.ItemType,
+                    ItemPrimaryStat = pi.Item.PrimaryStat + (pi.Item.StatGrowth * (pi.CurrentLevel - 1)),
+                    ItemSecondaryStat = pi.Item.SecondaryStat + (pi.Item.StatGrowth * (pi.CurrentLevel - 1)),
                     CurrentLevel = pi.CurrentLevel,
-                    PrimaryStat = pi.Item.PrimaryStat * (pi.Item.StatGrowth * pi.CurrentLevel + 1.0),
-                    SecondaryStat = pi.Item.SecondaryStat * (pi.Item.StatGrowth * pi.CurrentLevel + 1.0),
+                    MaxLevel = pi.Item.MaxLevel,
                     PrimaryStatType = pi.Item.PrimaryStatType,
-                    SecondaryStatType = pi.Item.SecondaryStatType
+                    SecondaryStatType = pi.Item.SecondaryStatType,
 
                 })
                 .FirstOrDefault();
@@ -47,15 +50,83 @@ namespace WebProject.Services
                 {
                     inventory.Add(itemToAdd);
                 }
-                
+               
+
             }
-        
-                
+
+            InventoryViewModel inventoryViewModel = new InventoryViewModel
+            {
+                Inventory = inventory
+            };
 
 
 
-            return inventory;
+            return inventoryViewModel;
         }
+
+        public ShowPlayerViewModel GetEquippedPlayerStats(Player player)
+        {
+            int baseDamageIncrease = 0;
+            int baseHealthIncrease = 0;
+            int baseStrengthIncrease = 0;
+            int baseDamageReductionIncrease = 0;
+            var inventory = GetInventory(player);
+
+
+
+            foreach (InventoryItemViewModel item in inventory.Inventory)
+            {
+                if (item.PrimaryStatType == Data.Enums.StatEnums.BaseDamage)
+                {
+                    baseDamageIncrease += item.ItemPrimaryStat;
+                }
+                else if (item.PrimaryStatType == Data.Enums.StatEnums.Hitpoints)
+                {
+                    baseHealthIncrease += item.ItemPrimaryStat;
+                }
+                else if (item.PrimaryStatType == Data.Enums.StatEnums.Strength)
+                {
+                    baseStrengthIncrease += item.ItemPrimaryStat;
+                }
+                else if (item.PrimaryStatType == Data.Enums.StatEnums.DamageReduction)
+                {
+                    baseDamageReductionIncrease += item.ItemPrimaryStat;
+                }
+
+                if (item.SecondaryStatType == Data.Enums.StatEnums.BaseDamage)
+                {
+                    baseDamageIncrease += item.ItemSecondaryStat;
+                }
+                else if (item.SecondaryStatType == Data.Enums.StatEnums.Hitpoints)
+                {
+                    baseHealthIncrease += item.ItemSecondaryStat;
+                }
+                else if (item.SecondaryStatType == Data.Enums.StatEnums.Strength)
+                {
+                    baseStrengthIncrease += item.ItemSecondaryStat;
+                }
+                else if (item.SecondaryStatType == Data.Enums.StatEnums.DamageReduction)
+                {
+                    baseDamageReductionIncrease += item.ItemSecondaryStat;
+                }
+            }
+
+            ShowPlayerViewModel equippedPlayer = new ShowPlayerViewModel
+            {
+                Name = player.Name,
+                CharacterClass = player.CharacterType,
+                Health = player.Hitpoints + baseHealthIncrease,
+                Strength = player.Strength + baseStrengthIncrease,
+                BaseDamage = player.BaseDamage + baseDamageIncrease,
+                DamageReduction = player.DamageReduction + baseDamageReductionIncrease,
+                Level = player.Level,
+                Experience = player.Experience,
+                Gold = player.Gold, 
+            };
+
+            return equippedPlayer;
+        }
+            
         public Item GetItemById(int itemId)
         {
             Item item = dbContext.Items.FirstOrDefault(i => i.Id == itemId);

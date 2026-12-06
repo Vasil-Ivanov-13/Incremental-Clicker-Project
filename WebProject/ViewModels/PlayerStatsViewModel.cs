@@ -4,7 +4,7 @@
     {
         public ShowPlayerViewModel Player { get; set; } = null!;
 
-        public ShowItemViewModel? Weapon { get; set; }
+        public InventoryViewModel Inventory { get; set; }
 
         
 

@@ -28,25 +28,45 @@ namespace WebProject.Controllers
         }
         [Authorize]
         [HttpGet]
-        public IActionResult ViewShop(ItemTypeEnums itemType)
+        public IActionResult ViewShop(ItemTypeEnums type)
         {
             if (!playerService.UserHasCharacter(UserId))
             {
                 return RedirectToAction("CreatePlayer", "Player");
             }
-            var model = shopService.ViewShop(UserId, itemType);
+            var model = shopService.ViewShop(UserId, type);
             return View(model);
         }
 
         [Authorize]
         [HttpPost]
+        [ValidateAntiForgeryToken]
+        
         public IActionResult BuyItem(int itemId)
         {
             if (!playerService.UserHasCharacter(UserId))
             {
                 return RedirectToAction("CreatePlayer", "Player");
             }
-            return View();
+            BuyItemErrorList result = shopService.BuyItem(UserId, itemId);
+            switch (result)
+            {
+                case BuyItemErrorList.Success:
+                    TempData["SuccessMessage"] = "Item purchased successfully!";
+                    break;
+                case BuyItemErrorList.NotEnoughGold:
+                    TempData["ErrorMessage"] = "Not enough gold.";
+                    break;
+                case BuyItemErrorList.ItemNotFound:
+                    TempData["ErrorMessage"] = "Item not found.";   
+                    break;
+                case BuyItemErrorList.ItemAlreadyOwned:
+                    TempData["ErrorMessage"] = "Item already owned.";
+                    break;
+                default:
+                    break;
+            }
+            return RedirectToAction("Index");
 
         }
 

@@ -260,8 +260,8 @@ namespace WebProject.Data.Migrations
                     b.Property<int>("BaseCost")
                         .HasColumnType("int");
 
-                    b.Property<double>("CostGrowth")
-                        .HasColumnType("float");
+                    b.Property<int>("CostGrowth")
+                        .HasColumnType("int");
 
                     b.Property<string>("ItemName")
                         .IsRequired()
@@ -286,8 +286,8 @@ namespace WebProject.Data.Migrations
                     b.Property<int?>("SecondaryStatType")
                         .HasColumnType("int");
 
-                    b.Property<double>("StatGrowth")
-                        .HasColumnType("float");
+                    b.Property<int>("StatGrowth")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 
@@ -390,8 +390,8 @@ namespace WebProject.Data.Migrations
                     b.Property<int>("BaseCost")
                         .HasColumnType("int");
 
-                    b.Property<double>("CostGrowth")
-                        .HasColumnType("float");
+                    b.Property<int>("CostGrowth")
+                        .HasColumnType("int");
 
                     b.Property<int>("MaxLevel")
                         .HasColumnType("int");
@@ -403,8 +403,8 @@ namespace WebProject.Data.Migrations
                     b.Property<int>("StatusToUpdate")
                         .HasColumnType("int");
 
-                    b.Property<double>("UpgradeValue")
-                        .HasColumnType("float");
+                    b.Property<int>("UpgradeValue")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 

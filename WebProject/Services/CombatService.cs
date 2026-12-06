@@ -22,8 +22,15 @@ namespace WebProject.Services
             
             List<string> resultStringList = new List<string>();
             Player currentPlayer = playerService.GetPlayer(userId);
-            int playerLevel = currentPlayer.Level;
-            List<InventoryItemViewModel> inventory = itemHelper.GetInventory(currentPlayer);
+            
+            
+            ShowPlayerViewModel equippedPlayer = itemHelper.GetEquippedPlayerStats(currentPlayer);
+
+            int playerHitpoints = equippedPlayer.Health;
+            int playerStrength = equippedPlayer.Strength;
+            int playerDamage = equippedPlayer.BaseDamage;
+            int playerExperience = equippedPlayer.Experience;
+            int playerLevel = equippedPlayer.Level;
             // Taking inventory of the best player items' stats for combat calculations.
             //TODO add upgrades in a similar way and think about moving this process to a helper method.
             //check if there is an enemy at all.
@@ -32,58 +39,7 @@ namespace WebProject.Services
             if (dbContext.Enemies.Any(e => e.IsAlive))
             {
                 //Player stats start                
-                string playerName = currentPlayer.Name;
-                int playerExperience = currentPlayer.Experience;
-                double playerHitpoints = currentPlayer.Hitpoints;
-                double playerStrength = currentPlayer.Strength;
-                double playerArmour = currentPlayer.DamageReduction;
-                double playerDamage = currentPlayer.BaseDamage;
-                foreach (InventoryItemViewModel item in inventory)
-                {
-                    if(item == null)
-                    {
-                        continue;
-                    }
-                    
-                    switch (item.PrimaryStatType)
-                    {
-                        case StatEnums.BaseDamage:
-                            playerDamage += item.PrimaryStat;
-                            break;
-                        case StatEnums.Strength:
-                            playerStrength += item.PrimaryStat;
-                            break;
-                        case StatEnums.Hitpoints:
-                            playerHitpoints += item.PrimaryStat;
-                            break;
-                        case StatEnums.DamageReduction:
-                            playerArmour += item.PrimaryStat;
-                            break;
-                            default:
-                            break;
-
-                    }
-                    switch (item.SecondaryStatType)
-                    {
-                        case StatEnums.BaseDamage:
-                            playerDamage += item.SecondaryStat;
-                            break;
-                        case StatEnums.Strength:
-                            playerStrength += item.SecondaryStat;
-                            break;
-                        case StatEnums.Hitpoints:
-                            playerHitpoints += item.SecondaryStat;
-                            break;
-                        case StatEnums.DamageReduction:
-                            playerArmour += item.SecondaryStat;
-                            break;
-                        default:
-                            break;
-
-                    }
-                }
-
-
+                
                 //Player stats end
 
 
@@ -104,15 +60,17 @@ namespace WebProject.Services
                 //Enemy stats end
 
                 //Combat loop start
-                double playerInstanceDamage = 0;
+                int playerInstanceDamage = 0;
 
                 while (true)
                 {
+                    
+                    
                     playerInstanceDamage = playerDamage + PlayerDealDamage(playerStrength);
                     
-                    enemyHitpoints -= (int)playerInstanceDamage;
+                    enemyHitpoints -= playerInstanceDamage;
 
-                    resultStringList.Add($"Enemy was dealt {playerInstanceDamage} damage by {playerName}.");
+                    resultStringList.Add($"Enemy was dealt {playerInstanceDamage} damage by {currentPlayer.Name}.");
                     
 
                     if (enemyHitpoints <= 0)
@@ -139,8 +97,8 @@ namespace WebProject.Services
                             
 
                             
-                            resultStringList.Add($"{playerName} leveled up to level {playerLevel}!");
-                            resultStringList.Add($"{playerName}'s stats increased!");
+                            resultStringList.Add($"{currentPlayer.Name} leveled up to level {playerLevel}!");
+                            resultStringList.Add($"{currentPlayer.Name}'s stats increased!");
 
                             
 
@@ -153,12 +111,12 @@ namespace WebProject.Services
                     }
 
                     playerHitpoints -= enemyDamage;
-                    resultStringList.Add($"{playerName} was dealt {enemyDamage} damage by the enemy.");
+                    resultStringList.Add($"{currentPlayer.Name} was dealt {enemyDamage} damage by the enemy.");
                     if (playerHitpoints <= 0)
                     {
-                        resultStringList.Add($"{playerName} was nearly killed...");
+                        resultStringList.Add($"{currentPlayer.Name} was nearly killed...");
                         currentPlayer.Gold += (enemyLevel);
-                        resultStringList.Add($"{playerName} managed to escape.");
+                        resultStringList.Add($"{currentPlayer.Name} managed to escape.");
                         //player dead, less gold, no xp, message
                         dbContext.SaveChanges();
                         return resultStringList;
@@ -191,9 +149,9 @@ namespace WebProject.Services
 
             
         }
-        private double PlayerDealDamage(double strength)
+        private int PlayerDealDamage(double strength)
         {
-            double damage = 0;
+            int damage = 0;
             for (int i = 0; i < strength; i++)
             {
                 damage += Random.Shared.Next(1, 7);

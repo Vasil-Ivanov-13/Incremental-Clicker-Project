@@ -18,9 +18,9 @@ namespace WebProject.Data.Models
 
         public int BaseCost { get; set; }
 
-        public double CostGrowth { get; set; }
+        public int CostGrowth { get; set; }
 
-        public double UpgradeValue { get; set; }  //0.9 + 0.1 * CurrentLevel; with max lvl of 6 max is 50% increase.
+        public int UpgradeValue { get; set; }  //0.9 + 0.1 * CurrentLevel; with max lvl of 6 max is 50% increase.
         // See how to implement upgradable stats.
     }
 }

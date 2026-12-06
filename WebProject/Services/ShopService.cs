@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using System.Numerics;
 using WebProject.Data.Enums;
 using WebProject.Data.Models;
@@ -54,7 +55,7 @@ namespace WebProject.Services
             return result;
         }
 
-        public ShopViewModel ViewShop(string userId, ItemTypeEnums itemType)
+        public ShopViewModel ViewShop(string userId, ItemTypeEnums type)
         {
             Player player = playerService.GetPlayer(userId);
             List<int> ownedItemIds = dbContext.PlayersItems
@@ -62,7 +63,7 @@ namespace WebProject.Services
                 .Select(pi => pi.ItemId)
                 .ToList();
             List<ShopItemViewModel> resultList = dbContext.Items
-                .Where(i => !ownedItemIds.Contains(i.Id) && i.ItemType == itemType)
+                .Where(i => !ownedItemIds.Contains(i.Id) && i.ItemType == type)
                 .OrderBy(i => i.Id)
                 .Select(i => new ShopItemViewModel{
                     Id = i.Id,
@@ -82,7 +83,7 @@ namespace WebProject.Services
             {
                 Items = resultList,
                 Gold = player.Gold,
-
+                ShopType = type
 
             };
 

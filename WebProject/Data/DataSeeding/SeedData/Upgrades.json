@@ -4,7 +4,7 @@
     "MaxLevel": 6,
     "StatusToUpdate": "Hitpoints",
     "BaseCost": 20,
-    "CostGrowth": 1.15,
+    "CostGrowth": 10,
     "UpgradeValue": 2
   },
   {
@@ -12,7 +12,7 @@
     "MaxLevel": 6,
     "StatusToUpdate": "BaseDamage",
     "BaseCost": 20,
-    "CostGrowth": 1.15,
+    "CostGrowth": 10,
     "UpgradeValue": 1
   },
   {
@@ -20,7 +20,7 @@
     "MaxLevel": 6,
     "StatusToUpdate": "Strength",
     "BaseCost": 20,
-    "CostGrowth": 1.15,
+    "CostGrowth": 10,
     "UpgradeValue": 1
   },
   {
@@ -28,7 +28,7 @@
     "MaxLevel": 6,
     "StatusToUpdate": "DamageReduction",
     "BaseCost": 20,
-    "CostGrowth": 1.15,
+    "CostGrowth": 10,
     "UpgradeValue": 2
   }
 

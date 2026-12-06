@@ -1,11 +1,16 @@
 ﻿@model PlayerStatsViewModel
-<h1>Character</h1>
+<h1>Character:</h1>
 
 <div class="row">
     <div class="col-md-4 mb-3">
         <partial name="_PlayerCard" model="Model.Player" />
     </div>
-
+    @foreach (var item in Model.Inventory.Inventory)
+    {
+        <div class="col-md-4 mb-3">
+            <partial name="_InventoryItemCard" model="item" />
+        </div>
+    }
 
    
 
