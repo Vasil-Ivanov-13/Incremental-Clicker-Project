@@ -38,7 +38,7 @@ namespace WebProject.Controllers
 
             playerService.CreateCharacter(UserId, model);
 
-            return RedirectToAction("Index");
+            return RedirectToAction("PlayerDetails");
         }
 
         [Authorize]

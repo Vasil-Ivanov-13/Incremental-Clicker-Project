@@ -21,7 +21,7 @@ namespace WebProject.Services
             this.playerService = new PlayerService(context);
         }
 
-        public List<ShopItemViewModel> ViewShop(string userId, ItemTypeEnums itemType)
+        public ShopViewModel ViewShop(string userId, ItemTypeEnums itemType)
         {
             Player player = playerService.GetPlayer(userId);
             List<int> ownedItemIds = dbContext.PlayersItems
@@ -45,8 +45,15 @@ namespace WebProject.Services
 
 
                 .ToList();
+            ShopViewModel model = new()
+            {
+                Items = resultList,
+                Gold = player.Gold,
 
-            return resultList;
+
+            };
+
+            return model;
            
         }
 
