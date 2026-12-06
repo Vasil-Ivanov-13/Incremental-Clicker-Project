@@ -21,6 +21,39 @@ namespace WebProject.Services
             this.playerService = new PlayerService(context);
         }
 
+        public BuyItemErrorList BuyItem(string userId, int itemId)
+        {
+            BuyItemErrorList result = BuyItemErrorList.Success;
+            Player player = playerService.GetPlayer(userId);
+            Item item = itemHelper.GetItemById(itemId);
+            if(player.Gold < item.BaseCost)
+            {
+                result = BuyItemErrorList.NotEnoughGold;
+            }
+            else if(dbContext.PlayersItems.Any(pi => pi.PlayerId == player.Id && pi.ItemId == item.Id))
+            {
+                result = BuyItemErrorList.ItemAlreadyOwned;
+            }
+            else if(item == null)
+            {
+                result = BuyItemErrorList.ItemNotFound;
+            }
+            else
+            {
+                player.Gold -= item.BaseCost;
+                PlayersItems playerItem = new()
+                {
+                    PlayerId = player.Id,
+                    ItemId = item.Id,
+                    CurrentLevel = 1
+                };
+                dbContext.PlayersItems.Add(playerItem);
+                dbContext.SaveChanges();
+            }
+
+            return result;
+        }
+
         public ShopViewModel ViewShop(string userId, ItemTypeEnums itemType)
         {
             Player player = playerService.GetPlayer(userId);

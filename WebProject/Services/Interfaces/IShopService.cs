@@ -7,6 +7,7 @@ namespace WebProject.Services.Interfaces
     public interface IShopService
     {
          ShopViewModel ViewShop(string userId, ItemTypeEnums itemType);
+         bool BuyItem(string userId, int itemId);
         //  bool BuyDamageUpgrade(string userId);
         //  bool BuyHealthUpgrade(string userId);
         //  bool CraftWeapon(string userId, CraftWeaponViewModel model);

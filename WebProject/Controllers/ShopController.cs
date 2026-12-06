@@ -38,6 +38,18 @@ namespace WebProject.Controllers
             return View(model);
         }
 
+        [Authorize]
+        [HttpPost]
+        public IActionResult BuyItem(int itemId)
+        {
+            if (!playerService.UserHasCharacter(UserId))
+            {
+                return RedirectToAction("CreatePlayer", "Player");
+            }
+            return View();
+
+        }
+
 
 
     }

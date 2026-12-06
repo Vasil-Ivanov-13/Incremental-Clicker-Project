@@ -56,5 +56,12 @@ namespace WebProject.Services
 
             return inventory;
         }
+        public Item GetItemById(int itemId)
+        {
+            Item item = dbContext.Items.FirstOrDefault(i => i.Id == itemId);
+            return item;
+        }
+
+        
     }
 }
