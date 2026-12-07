@@ -54,7 +54,7 @@ namespace WebProject.Services
                     health = RogueHealth;
                     break;
                 default:
-                    
+
                     break;
             }
             Player player = new()
@@ -71,10 +71,20 @@ namespace WebProject.Services
 
             dbContext.Players.Add(player);
             dbContext.Enemies.RemoveRange(dbContext.Enemies);
+            foreach (StatUpgrade upgrade in dbContext.Upgrades)
+            {
+                PlayersStatUpgrades entry = new()
+                {
+                    PlayerId = player.Id,
+                    CurrentLevel = 1,
+                    StatUpgradeId = upgrade.Id,
+                };
+
+
+                dbContext.PlayersStatUpgrades.Add(entry);
+
+            }
             dbContext.SaveChanges();
-
-
-
         }
         
         public void RemoveCharacter(string userId)

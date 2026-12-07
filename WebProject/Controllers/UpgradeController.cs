@@ -18,10 +18,22 @@ namespace WebProject.Controllers
         {
             if (!playerService.UserHasCharacter(UserId))
             {
+                
                 return RedirectToAction("CreatePlayer", "Player");
             }
             PlayerGoldViewModel model = new PlayerGoldViewModel { Gold = playerService.GetPlayer(UserId).Gold };
             return View(model);
+        }
+
+        public IActionResult UpgradesView(string upgradeType)
+        {
+            if (!playerService.UserHasCharacter(UserId))
+            {
+                 return RedirectToAction("CreatePlayer", "Player");
+            }
+
+
+            return View();
         }
     }
 }

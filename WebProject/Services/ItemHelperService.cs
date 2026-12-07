@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Razor.TagHelpers;
 using Microsoft.EntityFrameworkCore;
+using System.Diagnostics;
 using WebProject.Data.Enums;
 using WebProject.Data.Models;
 using WebProject.ViewModels;
@@ -14,7 +15,35 @@ namespace WebProject.Services
             this.dbContext = context;
         }
 
-        
+        public UpgradesListViewModel GetUpgrades(Player player )
+        {
+
+            var upgrades = dbContext.PlayersStatUpgrades
+                .Where(psu => psu.PlayerId == player.Id)
+                .ToList();
+
+            UpgradesListViewModel result = new();
+            foreach (PlayersStatUpgrades upg in upgrades)
+            {
+                ViewUpgradeViewModel entry = new()
+                {
+                    Id = upg.StatUpgradeId,
+                    Name = upg.StatUpgrade.Name,
+                    MaxLevel = upg.StatUpgrade.MaxLevel,
+                    CurrentLevel = upg.CurrentLevel,
+                    StatusToUpdate = upg.StatUpgrade.StatusToUpdate,
+                    BaseCost = upg.StatUpgrade.BaseCost,
+                    CostGrowth = upg.StatUpgrade.CostGrowth,
+                    StatGrowth = upg.StatUpgrade.UpgradeValue,
+                    StatFinalValue = (upg.CurrentLevel * upg.StatUpgrade.UpgradeValue) - 1,
+
+                };
+                result.Upgrades.Add(entry);
+            }
+
+            return result;
+            
+        }
         public InventoryViewModel GetInventory(Player player)
         {
             List<InventoryItemViewModel> inventory = new();
@@ -63,6 +92,7 @@ namespace WebProject.Services
 
             return inventoryViewModel;
         }
+        
 
         public ShowPlayerViewModel GetEquippedPlayerStats(Player player)
         {
@@ -71,44 +101,67 @@ namespace WebProject.Services
             int baseStrengthIncrease = 0;
             int baseDamageReductionIncrease = 0;
             var inventory = GetInventory(player);
+            var upgrades = GetUpgrades(player);
 
+            foreach (var upg in upgrades.Upgrades)
+            {
+                switch (upg.StatusToUpdate)
+                {
+                    case StatEnums.Hitpoints:
+                        baseHealthIncrease += upg.StatFinalValue;
+                        break;
+                    case StatEnums.BaseDamage:
+                        baseDamageIncrease += upg.StatFinalValue;
+                        break;
+                    case StatEnums.Strength:
+                        baseStrengthIncrease += upg.StatFinalValue;
+                        break;
+                    case StatEnums.DamageReduction:
+                        baseDamageReductionIncrease += upg.StatFinalValue;
+                        break;
+                    default:
+                        break;  
+                }
+            }
 
 
             foreach (InventoryItemViewModel item in inventory.Inventory)
             {
-                if (item.PrimaryStatType == Data.Enums.StatEnums.BaseDamage)
+                switch (item.PrimaryStatType)
                 {
-                    baseDamageIncrease += item.ItemPrimaryStat;
+                    case StatEnums.Hitpoints:
+                        baseHealthIncrease += item.ItemPrimaryStat;
+                        break;
+                    case StatEnums.BaseDamage:
+                        baseDamageIncrease += item.ItemPrimaryStat;
+                        break;
+                    case StatEnums.Strength:
+                        baseStrengthIncrease += item.ItemPrimaryStat;
+                        break;
+                    case StatEnums.DamageReduction:
+                        baseDamageReductionIncrease += item.ItemPrimaryStat;
+                        break;
+                    default:
+                        break;
                 }
-                else if (item.PrimaryStatType == Data.Enums.StatEnums.Hitpoints)
+                switch (item.SecondaryStatType)
                 {
-                    baseHealthIncrease += item.ItemPrimaryStat;
-                }
-                else if (item.PrimaryStatType == Data.Enums.StatEnums.Strength)
-                {
-                    baseStrengthIncrease += item.ItemPrimaryStat;
-                }
-                else if (item.PrimaryStatType == Data.Enums.StatEnums.DamageReduction)
-                {
-                    baseDamageReductionIncrease += item.ItemPrimaryStat;
+                    case StatEnums.Hitpoints:
+                        baseHealthIncrease += item.ItemSecondaryStat;
+                        break;
+                    case StatEnums.BaseDamage:
+                        baseDamageIncrease += item.ItemSecondaryStat;
+                        break;
+                    case StatEnums.Strength:
+                        baseStrengthIncrease += item.ItemSecondaryStat;
+                        break;
+                    case StatEnums.DamageReduction:
+                        baseDamageReductionIncrease += item.ItemSecondaryStat;
+                        break;
+                    default:
+                        break;
                 }
 
-                if (item.SecondaryStatType == Data.Enums.StatEnums.BaseDamage)
-                {
-                    baseDamageIncrease += item.ItemSecondaryStat;
-                }
-                else if (item.SecondaryStatType == Data.Enums.StatEnums.Hitpoints)
-                {
-                    baseHealthIncrease += item.ItemSecondaryStat;
-                }
-                else if (item.SecondaryStatType == Data.Enums.StatEnums.Strength)
-                {
-                    baseStrengthIncrease += item.ItemSecondaryStat;
-                }
-                else if (item.SecondaryStatType == Data.Enums.StatEnums.DamageReduction)
-                {
-                    baseDamageReductionIncrease += item.ItemSecondaryStat;
-                }
             }
 
             ShowPlayerViewModel equippedPlayer = new ShowPlayerViewModel
