@@ -21,7 +21,7 @@ namespace WebProject.Services
             this.itemHelper = new ItemHelperService(context);
             this.playerService = new PlayerService(context);
         }
-
+        
         public BuyItemErrorList BuyItem(string userId, int itemId)
         {
             BuyItemErrorList result = BuyItemErrorList.Success;

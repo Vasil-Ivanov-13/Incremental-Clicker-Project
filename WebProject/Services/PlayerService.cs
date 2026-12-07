@@ -71,6 +71,8 @@ namespace WebProject.Services
 
             dbContext.Players.Add(player);
             dbContext.Enemies.RemoveRange(dbContext.Enemies);
+
+            dbContext.SaveChanges();
             foreach (StatUpgrade upgrade in dbContext.Upgrades)
             {
                 PlayersStatUpgrades entry = new()

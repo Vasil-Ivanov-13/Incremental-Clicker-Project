@@ -19,10 +19,15 @@ namespace WebProject.Services
         {
 
             var upgrades = dbContext.PlayersStatUpgrades
+                .Include(psu => psu.StatUpgrade)
                 .Where(psu => psu.PlayerId == player.Id)
                 .ToList();
 
-            UpgradesListViewModel result = new();
+            UpgradesListViewModel result = new()
+            {
+                Upgrades = new List<ViewUpgradeViewModel> ()
+            }
+                ;
             foreach (PlayersStatUpgrades upg in upgrades)
             {
                 ViewUpgradeViewModel entry = new()
