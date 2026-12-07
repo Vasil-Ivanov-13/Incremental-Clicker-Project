@@ -1,5 +1,11 @@
 ﻿@using WebProject.Data.Enums
 @model CreatePlayerViewModel
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert-warning">
+        @TempData["ErrorMessage"]
+    </div>
+}
 @{
     <form method="post">
     <div class="row">

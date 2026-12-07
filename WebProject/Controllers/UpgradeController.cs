@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using WebProject.Data.Enums;
 using WebProject.Services;
 using WebProject.Services.Interfaces;
 using WebProject.ViewModels;
@@ -18,18 +19,19 @@ namespace WebProject.Controllers
         {
             if (!playerService.UserHasCharacter(UserId))
             {
-                
+                TempData["ErrorMessage"] = "You need to create a character first!";
                 return RedirectToAction("CreatePlayer", "Player");
             }
             PlayerGoldViewModel model = new PlayerGoldViewModel { Gold = playerService.GetPlayer(UserId).Gold };
             return View(model);
         }
 
-        public IActionResult UpgradesView(string upgradeType)
+        public IActionResult UpgradesView(StatEnums upgradeType)
         {
             if (!playerService.UserHasCharacter(UserId))
             {
-                 return RedirectToAction("CreatePlayer", "Player");
+                TempData["ErrorMessage"] = "You need to create a character first!";
+                return RedirectToAction("CreatePlayer", "Player");
             }
 
 
