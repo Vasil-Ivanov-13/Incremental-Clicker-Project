@@ -8,11 +8,12 @@ namespace WebProject.Data.DataSeeding
     {
         public static async Task SeedUpgradesAsync(WebProjectDbContext context)
         {
+            var path = Path.Combine(AppContext.BaseDirectory, "DataSeeding", "SeedData", "Upgrades.json");
             var options = new JsonSerializerOptions { };
             options.Converters.Add(new JsonStringEnumConverter());
             if (!context.Upgrades.Any())
             {
-                var itemsJson = File.ReadAllText("Data/DataSeeding/SeedData/Upgrades.json");
+                var itemsJson = File.ReadAllText(path);
                 var items = System.Text.Json.JsonSerializer.Deserialize<List<StatUpgrade>>(itemsJson, options);
                 if (items != null)
                 {

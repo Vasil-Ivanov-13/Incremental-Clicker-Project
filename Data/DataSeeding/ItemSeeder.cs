@@ -10,12 +10,12 @@ public class ItemSeeder
         {
         var options = new JsonSerializerOptions { };
         options.Converters.Add(new JsonStringEnumConverter());
-        
+        var path = Path.Combine(AppContext.BaseDirectory, "DataSeeding", "SeedData", "items.json");
         if (!context.Items.Any())
             {
             
             
-                var itemsJson = File.ReadAllText("Data/DataSeeding/SeedData/Items.json");
+                var itemsJson = File.ReadAllText(path);
                 var items = System.Text.Json.JsonSerializer.Deserialize<List<Item>>(itemsJson, options);
                 if (items != null)
                 {
