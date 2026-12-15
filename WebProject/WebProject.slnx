@@ -1,4 +1,6 @@
 <Solution>
   <Project Path="../Data/Data.csproj" Id="dd327be3-ab7f-4c0b-ac77-42fcf6cfc258" />
+  <Project Path="../Services/Services.csproj" Id="0d31c847-396d-48a5-963b-251baccb2cc4" />
+  <Project Path="../ViewModels/ViewModels.csproj" Id="cd3e55ea-249f-4326-b4e1-7c33c7dd1a4d" />
   <Project Path="WebProject.csproj" />
 </Solution>
