@@ -1,6 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using WebProject.Data.Enums;
-using WebProject.Data.Models;
 using static WebProject.Common.EntityValidations;
 
 namespace WebProject.ViewModels

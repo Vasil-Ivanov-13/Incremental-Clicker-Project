@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using WebProject.Data.DataSeeding;
 using WebProject.Data.Models;
@@ -16,6 +17,8 @@ namespace WebProject
             var connectionString =
                 builder.Configuration.GetConnectionString("DefaultConnection")
                 ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
+
+            
             builder.Services.AddDbContext<WebProjectDbContext>(options =>
                 options.UseSqlServer(connectionString));
             //  builder.Services.AddDatabaseDeveloperPageExceptionFilter();
@@ -32,6 +35,7 @@ namespace WebProject
                     options.Password.RequireUppercase = false;
                     options.Password.RequiredLength = 4;
                 })
+                .AddRoles<IdentityRole>()
                 .AddEntityFrameworkStores<WebProjectDbContext>();
             builder.Services.AddControllersWithViews();
             builder.Services.AddScoped<IPlayerService, PlayerService>();
@@ -45,6 +49,12 @@ namespace WebProject
                 var services = scope.ServiceProvider;
                 WebProjectDbContext context = services.GetRequiredService<WebProjectDbContext>();
                 context.Database.Migrate();
+                string adminEmail = app.Configuration["Admin:Email"] ?? throw new InvalidOperationException("Email not configured.");
+
+                string adminPassword = app.Configuration["Admin:Password"] ?? throw new InvalidOperationException("Password not configured.");
+
+
+                IdentitySeeder.SeedRolesAsync(services, adminEmail, adminPassword).Wait();
                 DbSeeder.SeedDataAsync(context).Wait();
             }
 

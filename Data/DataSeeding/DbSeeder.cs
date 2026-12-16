@@ -1,4 +1,5 @@
-﻿using WebProject.Data.Models;
+﻿using Microsoft.EntityFrameworkCore.Infrastructure;
+using WebProject.Data.Models;
 
 namespace WebProject.Data.DataSeeding
 {
@@ -6,6 +7,8 @@ namespace WebProject.Data.DataSeeding
     {
         public static async Task SeedDataAsync(WebProjectDbContext context)
         {
+            
+            
             await ItemSeeder.SeedItemsAsync(context);
             await UpgradeSeeder.SeedUpgradesAsync(context);
         }

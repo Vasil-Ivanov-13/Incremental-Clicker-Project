@@ -26,19 +26,7 @@ namespace WebProject.Data.Models
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
-           //
-           // modelBuilder.Entity<Player>()
-           //     .HasOne(p => p.WeaponItem)
-           //     .WithOne(w => w.Player)
-           //     .HasForeignKey<WeaponItem>(w => w.PlayerId)
-           //     .OnDelete(DeleteBehavior.Cascade);
-           //
-           // modelBuilder.Entity<Player>()
-           //     .HasOne(p => p.ArmourItem)
-           //     .WithOne(a => a.Player)
-           //     .HasForeignKey<ArmourItem>(a => a.PlayerId)
-           //     .OnDelete(DeleteBehavior.Cascade);
-           //
+
            modelBuilder.Entity<ApplicationUser>()
                .HasOne(u => u.Player)
                .WithOne(p => p.User)
