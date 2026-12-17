@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Drawing.Printing;
 using System.Numerics;
 using WebProject.Data.Enums;
 using WebProject.Data.Models;
@@ -55,17 +56,43 @@ namespace WebProject.Services
             return result;
         }
 
-        public ShopViewModel ViewShop(string userId, ItemTypeEnums type)
+        public ShopViewModel ViewShop(string userId, ItemTypeEnums type,int page, int pageSize)
         {
             Player player = playerService.GetPlayer(userId);
-            List<int> ownedItemIds = dbContext.PlayersItems
-                .Where(pi => pi.PlayerId == player.Id)
+            var ownedItems = dbContext.PlayersItems
+                .Include(pi => pi.Item)
+                .Where(pi => pi.PlayerId == player.Id && pi.Item.ItemType == type)
                 .Select(pi => pi.ItemId)
                 .ToList();
-            List<ShopItemViewModel> resultList = dbContext.Items
-                .Where(i => !ownedItemIds.Contains(i.Id) && i.ItemType == type)
-                .OrderBy(i => i.Id)
-                .Select(i => new ShopItemViewModel{
+
+
+           // var unownedItems = dbContext.Items
+           //     
+           //     .Where(i => !ownedItems.Contains(i.Id) && i.ItemType == type)
+           //     .Select(i => new ShopItemViewModel
+           //     {
+           //         Id = i.Id,
+           //         Name = i.ItemName,
+           //         BaseCost = i.BaseCost,
+           //         PrimaryStat = i.PrimaryStat,
+           //         PrimaryStatType = i.PrimaryStatType,
+           //         SecondaryStat = i.SecondaryStat,
+           //         SecondaryStatType = i.SecondaryStatType,
+           //     })
+           //     .ToList();
+
+            var query = dbContext.Items
+                .Where(i => i.ItemType == type && !ownedItems.Contains(i.Id));
+
+            int totalItems = query.Count();
+            int totalPages = (int)Math.Ceiling(totalItems / (double)pageSize);
+            page = Math.Clamp(page, 1, Math.Max(totalPages, 1));
+
+            List<ShopItemViewModel> unownedItems = query
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .Select(i => new ShopItemViewModel
+                {
                     Id = i.Id,
                     Name = i.ItemName,
                     BaseCost = i.BaseCost,
@@ -74,22 +101,21 @@ namespace WebProject.Services
                     SecondaryStat = i.SecondaryStat,
                     SecondaryStatType = i.SecondaryStatType,
                 })
-
-
-
-
                 .ToList();
-            ShopViewModel model = new()
+
+            ShopViewModel model = new(unownedItems, type, page, pageSize, totalPages)
             {
-                Items = resultList,
+              
                 Gold = player.Gold,
-                ShopType = type
+                
 
             };
 
             return model;
            
         }
+
+
 
 
         //TODO make methods for purchasing items and upgrades and upgrading them.

@@ -28,13 +28,13 @@ namespace WebProject.Controllers
         }
         [Authorize]
         [HttpGet]
-        public IActionResult ViewShop(ItemTypeEnums type)
+        public IActionResult ViewShop(ItemTypeEnums type, int page = 1)
         {
             if (!playerService.UserHasCharacter(UserId))
             {
                 return RedirectToAction("CreatePlayer", "Player");
             }
-            var model = shopService.ViewShop(UserId, type);
+            var model = shopService.ViewShop(UserId, type, page, PageSize);
             return View(model);
         }
 
