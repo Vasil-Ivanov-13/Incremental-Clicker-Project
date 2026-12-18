@@ -67,6 +67,8 @@ namespace WebProject.Services
                 Hitpoints = health,
                 Level = 1,
                 Strength = strength,
+                DamageReduction = 0,
+                BaseDamage = 0,
             };
 
             dbContext.Players.Add(player);
@@ -80,6 +82,7 @@ namespace WebProject.Services
                     PlayerId = player.Id,
                     CurrentLevel = 1,
                     StatUpgradeId = upgrade.Id,
+
                 };
 
 

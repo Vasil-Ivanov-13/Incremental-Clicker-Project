@@ -1,6 +1,6 @@
 ﻿using WebProject.Data.Enums;
 
-namespace WebProject.ViewModels
+namespace ViewModels.Upgrades
 {
     public class ViewUpgradeViewModel
     {
@@ -18,6 +18,8 @@ namespace WebProject.ViewModels
         public int CostGrowth { get; set; }
 
         public int StatGrowth { get; set; }
+
+        public int CurrentCost { get; set; }
 
         public int StatFinalValue { get; set; }
     }

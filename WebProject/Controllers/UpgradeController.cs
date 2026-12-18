@@ -1,8 +1,8 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using WebProject.Data.Enums;
-using WebProject.Services;
+﻿using Data.Enums;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using ViewModels.Upgrades;
 using WebProject.Services.Interfaces;
-using WebProject.ViewModels;
 
 namespace WebProject.Controllers
 {
@@ -15,6 +15,9 @@ namespace WebProject.Controllers
             this.shopService = shopService;
             this.playerService = playerService;
         }
+        [Authorize]
+        [HttpGet]
+        
         public IActionResult Index()
         {
             if (!playerService.UserHasCharacter(UserId))
@@ -22,20 +25,39 @@ namespace WebProject.Controllers
                 TempData["ErrorMessage"] = "You need to create a character first!";
                 return RedirectToAction("CreatePlayer", "Player");
             }
-            PlayerGoldViewModel model = new PlayerGoldViewModel { Gold = playerService.GetPlayer(UserId).Gold };
+            UpgradesListViewModel model = shopService.ViewUpgrades(UserId);
             return View(model);
         }
-
-        public IActionResult UpgradesView(StatEnums upgradeType)
+        [Authorize]
+        [ValidateAntiForgeryToken]
+        [HttpPost]
+        public IActionResult Index(int upgradeId)
         {
             if (!playerService.UserHasCharacter(UserId))
             {
                 TempData["ErrorMessage"] = "You need to create a character first!";
                 return RedirectToAction("CreatePlayer", "Player");
             }
-
-
-            return View();
+            var result = shopService.BuyUpgrade(UserId, upgradeId);
+            switch (result)
+            {
+                case BuyUpgradeResult.Success:
+                    TempData["SuccessMessage"] = "Upgrade purchased!";
+                    break;
+                case BuyUpgradeResult.MaxLevelReached:
+                    TempData["ErrorMessage"] = "This upgrade is already at its maximum level.";
+                    break;
+                case BuyUpgradeResult.NotEnoughGold:
+                    TempData["ErrorMessage"] = "Not enough gold.";
+                    break;
+                
+                case BuyUpgradeResult.UpgradeNotFound:
+                    TempData["ErrorMessage"] = "Upgrade not found.";
+                    break;
+            }
+            UpgradesListViewModel model = shopService.ViewUpgrades(UserId);
+            return View(model);
         }
+
     }
 }

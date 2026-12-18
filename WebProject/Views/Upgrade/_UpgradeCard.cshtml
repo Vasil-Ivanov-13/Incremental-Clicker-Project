@@ -1,0 +1,33 @@
+﻿@model ViewUpgradeViewModel
+@using ViewModels.Upgrades
+
+<div class="card h-100">
+    <div class="card-header">Upgrade</div>
+
+    <ul class="list-group list-group-flush">
+        <li class="list-group-item">@Model.Name</li>
+        
+        @if(Model.CurrentLevel != Model.MaxLevel)
+        {
+            <li class="list-group-item">Level: @Model.CurrentLevel.ToString()/@Model.MaxLevel</li>
+            <li class="list-group-item">Price: @Model.CurrentCost gold</li>
+        }
+        else
+        {
+            <li class="list-group-item">Level : Maxed out</li>
+        }
+
+        <li class="list-group-item">Current increase:@Model.StatFinalValue</li>
+
+    </ul>
+    @if (Model.CurrentLevel != Model.MaxLevel)
+    {
+        <div class="card-footer">
+            <form asp-controller="Upgrade" asp-action="Index" asp-route-upgradeId="@Model.Id" method="post" class="d-inline"
+                  onsubmit="return confirm('Buy this upgrade?');">
+                <button type="submit" class="btn btn-sm btn-primary">Buy</button>
+            </form>
+        </div>
+    }
+
+</div>

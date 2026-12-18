@@ -1,8 +1,10 @@
 ﻿using Microsoft.AspNetCore.Razor.TagHelpers;
 using Microsoft.EntityFrameworkCore;
 using System.Diagnostics;
+using ViewModels.Upgrades;
 using WebProject.Data.Enums;
 using WebProject.Data.Models;
+using WebProject.Services.Interfaces;
 using WebProject.ViewModels;
 
 namespace WebProject.Services
@@ -15,7 +17,7 @@ namespace WebProject.Services
             this.dbContext = context;
         }
 
-        public UpgradesListViewModel GetUpgrades(Player player )
+        public UpgradesListViewModel GetUpgrades(Player player)
         {
 
             var upgrades = dbContext.PlayersStatUpgrades
@@ -25,7 +27,9 @@ namespace WebProject.Services
 
             UpgradesListViewModel result = new()
             {
-                Upgrades = new List<ViewUpgradeViewModel> ()
+                Upgrades = new List<ViewUpgradeViewModel> (),
+                Gold = player.Gold,
+                
             }
                 ;
             foreach (PlayersStatUpgrades upg in upgrades)
@@ -40,7 +44,8 @@ namespace WebProject.Services
                     BaseCost = upg.StatUpgrade.BaseCost,
                     CostGrowth = upg.StatUpgrade.CostGrowth,
                     StatGrowth = upg.StatUpgrade.UpgradeValue,
-                    StatFinalValue = (upg.CurrentLevel * upg.StatUpgrade.UpgradeValue) - 1,
+                    CurrentCost = upg.StatUpgrade.BaseCost + (upg.CurrentLevel * upg.StatUpgrade.CostGrowth),
+                    StatFinalValue = ((upg.CurrentLevel - 1) * upg.StatUpgrade.UpgradeValue),
 
                 };
                 result.Upgrades.Add(entry);
@@ -191,6 +196,31 @@ namespace WebProject.Services
             return item;
         }
 
-        
+        public ViewUpgradeViewModel GetPlayerUpgradeById(Player player, int upgradeId)
+        {
+            
+            var upgrade = dbContext.PlayersStatUpgrades
+                .Include(ps => ps.StatUpgrade)
+                .Where(ps => ps.PlayerId == player.Id && ps.StatUpgradeId == upgradeId)
+                .FirstOrDefault();
+                
+                
+                
+            if (upgrade == null)
+            {
+                return null;
+            }
+                    
+            ViewUpgradeViewModel upgradeFound = new ViewUpgradeViewModel
+            {
+                Name = upgrade.StatUpgrade.Name,
+                Id = upgrade.StatUpgradeId,
+                CurrentLevel = upgrade.CurrentLevel,
+                CurrentCost = upgrade.StatUpgrade.BaseCost + (upgrade.StatUpgrade.CostGrowth * (upgrade.CurrentLevel - 1)),
+                MaxLevel = upgrade.StatUpgrade.MaxLevel 
+            };
+            return upgradeFound;
+        }
+
     }
 }

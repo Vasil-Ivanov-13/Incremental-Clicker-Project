@@ -1,12 +1,17 @@
-﻿@model PlayerGoldViewModel
+﻿@model UpgradesListViewModel
 @using WebProject.Data.Enums
-
+@using ViewModels.Upgrades
 <div>
     <h1>Welcome to the Stat Upgrade District!</h1>
     <p>Your current gold: @Model.Gold</p>
 </div>
-@foreach (var t in Enum.GetValues<StatEnums>())
-{
-    <a asp-action="" asp-route-type="@t"
-       class="btn btn-primary btn-lg m-2">@t</a>
-}
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+
+    @foreach (ViewUpgradeViewModel u in Model.Upgrades)
+    {
+        <div class="col">
+            <partial name="_UpgradeCard" model="u" />
+        </div>
+    }
+
+</div>

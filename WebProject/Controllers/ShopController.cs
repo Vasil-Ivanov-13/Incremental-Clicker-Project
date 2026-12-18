@@ -42,7 +42,7 @@ namespace WebProject.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         
-        public IActionResult BuyItem(int itemId)
+        public IActionResult BuyItem(int itemId, ItemTypeEnums type, int page = 1)
         {
             if (!playerService.UserHasCharacter(UserId))
             {
@@ -66,7 +66,7 @@ namespace WebProject.Controllers
                 default:
                     break;
             }
-            return RedirectToAction("Index");
+            return RedirectToAction("ViewShop", new { type, page });
 
         }
 

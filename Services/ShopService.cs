@@ -1,7 +1,9 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Data.Enums;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Drawing.Printing;
 using System.Numerics;
+using ViewModels.Upgrades;
 using WebProject.Data.Enums;
 using WebProject.Data.Models;
 using WebProject.Services.Interfaces;
@@ -65,22 +67,6 @@ namespace WebProject.Services
                 .Select(pi => pi.ItemId)
                 .ToList();
 
-
-           // var unownedItems = dbContext.Items
-           //     
-           //     .Where(i => !ownedItems.Contains(i.Id) && i.ItemType == type)
-           //     .Select(i => new ShopItemViewModel
-           //     {
-           //         Id = i.Id,
-           //         Name = i.ItemName,
-           //         BaseCost = i.BaseCost,
-           //         PrimaryStat = i.PrimaryStat,
-           //         PrimaryStatType = i.PrimaryStatType,
-           //         SecondaryStat = i.SecondaryStat,
-           //         SecondaryStatType = i.SecondaryStatType,
-           //     })
-           //     .ToList();
-
             var query = dbContext.Items
                 .Where(i => i.ItemType == type && !ownedItems.Contains(i.Id));
 
@@ -115,8 +101,44 @@ namespace WebProject.Services
            
         }
 
+        public UpgradesListViewModel ViewUpgrades(string userId)
+        {
+            Player player = playerService.GetPlayer(userId);
+            UpgradesListViewModel upgrades = itemHelper.GetUpgrades(player);
+            return upgrades;
+        }
 
+        public BuyUpgradeResult BuyUpgrade(string userId, int upgradeId)
+        {
+            BuyUpgradeResult result = BuyUpgradeResult.Success;
+            Player player = playerService.GetPlayer(userId);
+            var upgrade = itemHelper.GetPlayerUpgradeById(player, upgradeId);
+            if (player.Gold < upgrade.CurrentCost)
+            {
+                result = BuyUpgradeResult.NotEnoughGold;
+            }
+            else if (upgrade == null)
+            {
+                result = BuyUpgradeResult.UpgradeNotFound;
+            }
+            else if(upgrade.MaxLevel == upgrade.CurrentLevel)
+            {
+                result = BuyUpgradeResult.MaxLevelReached;
+            }
+            else if(upgrade == null)
+            {
+                result = BuyUpgradeResult.UpgradeNotFound;
+            }
+            else
+            {
+                player.Gold -= upgrade.CurrentCost;
+                dbContext.PlayersStatUpgrades.First(p => p.PlayerId == player.Id && p.StatUpgradeId == upgradeId).CurrentLevel++;
 
+                dbContext.SaveChanges();
+            }
+
+            return result;
+        }
 
         //TODO make methods for purchasing items and upgrades and upgrading them.
         // public bool BuyDamageUpgrade(string userId)
