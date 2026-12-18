@@ -9,6 +9,8 @@ namespace Services.Interfaces
 {
     public interface IAdminService
     {
-        AdminPlayersViewModel ShowPlayer(int id);
+        AdminPlayersViewModel ShowPlayer(int? id);
+        AdminPlayersViewModel GetAllPlayerIds();
+        
     }
 }

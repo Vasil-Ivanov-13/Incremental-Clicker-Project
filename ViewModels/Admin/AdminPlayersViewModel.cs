@@ -9,8 +9,6 @@ namespace ViewModels.Admin
 {
     public class AdminPlayersViewModel
     {
-
-        public PlayerStatsViewModel Player;
-        public int ChosenPlayerId { get; set; }
+        public List<int> AllIds = new();
     }
 }

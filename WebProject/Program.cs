@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Services.Interfaces;
 using WebProject.Data.DataSeeding;
 using WebProject.Data.Models;
 using WebProject.Services;
@@ -41,6 +42,9 @@ namespace WebProject
             builder.Services.AddScoped<IPlayerService, PlayerService>();
             builder.Services.AddScoped<ICombatService, CombatService>();
             builder.Services.AddScoped<IShopService, ShopService>();
+            builder.Services.AddScoped<IItemHelperService, ItemHelperService>();
+            builder.Services.AddScoped<IAdminService, AdminService>();
+
 
             var app = builder.Build();
 
@@ -76,6 +80,7 @@ namespace WebProject
             app.UseRouting();
 
             app.UseAuthorization();
+            app.MapControllerRoute(name: "areas", pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}");
 
             app.MapControllerRoute(
                 name: "default",

@@ -1,0 +1,37 @@
+﻿@model ViewModels.Admin.AdminPlayersViewModel
+@using ViewModels
+
+<div class="card h-100">
+    <div class="card-header">
+        Player Management
+    </div>
+
+    <div class="card-body">
+        <form asp-area="Admin"
+              asp-controller="Admin"
+              asp-action="Index"
+              method="get">
+
+            <label for="playerId" class="form-label">
+                Select player:
+            </label>
+
+            <select name="playerId" id="playerId" class="form-select"
+                    onchange="this.form.submit()">
+
+                <option value="">Select a player...</option>
+
+                @foreach (int id in Model.AllIds)
+                {
+                    <option value="@id">Player #@id</option>
+                }
+
+            </select>
+
+        </form>
+    </div>
+
+    <div class="card-footer">
+        Total players: @Model.AllIds.Count
+    </div>
+</div>

@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Razor.TagHelpers;
 using Microsoft.EntityFrameworkCore;
+using Services.Interfaces;
 using System.Diagnostics;
 using ViewModels.Shop;
 using ViewModels.Upgrades;
@@ -10,7 +11,7 @@ using WebProject.ViewModels;
 
 namespace WebProject.Services
 {
-    public class ItemHelperService
+    public class ItemHelperService : IItemHelperService
     {
         private readonly WebProjectDbContext dbContext;
         public ItemHelperService(WebProjectDbContext context)
@@ -156,23 +157,6 @@ namespace WebProject.Services
                     default:
                         break;
                 }
-            //    switch (item.SecondaryStatType)
-            //    {
-            //        case StatEnums.Hitpoints:
-            //            baseHealthIncrease += item.ItemSecondaryStat;
-            //            break;
-            //        case StatEnums.BaseDamage:
-            //            baseDamageIncrease += item.ItemSecondaryStat;
-            //            break;
-            //        case StatEnums.Strength:
-            //            baseStrengthIncrease += item.ItemSecondaryStat;
-            //            break;
-            //        case StatEnums.DamageReduction:
-            //            baseDamageReductionIncrease += item.ItemSecondaryStat;
-            //            break;
-            //        default:
-            //            break;
-            //    }
 
             }
 

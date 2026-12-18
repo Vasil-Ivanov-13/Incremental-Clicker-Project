@@ -24,8 +24,4 @@
     <ProjectReference Include="..\ViewModels\ViewModels.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Areas\NewFolder\" />
-  </ItemGroup>
-
 </Project>
