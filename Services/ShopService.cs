@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Drawing.Printing;
 using System.Numerics;
+using ViewModels.Shop;
 using ViewModels.Upgrades;
 using WebProject.Data.Enums;
 using WebProject.Data.Models;
@@ -86,6 +87,7 @@ namespace WebProject.Services
                     PrimaryStatType = i.PrimaryStatType,
                     SecondaryStat = i.SecondaryStat,
                     SecondaryStatType = i.SecondaryStatType,
+                    Type = i.ItemType
                 })
                 .ToList();
 
@@ -138,6 +140,78 @@ namespace WebProject.Services
             }
 
             return result;
+        }
+
+        public ShopViewModel GetOwnedItems(string userId, int page, int pageSize, string? searchName, ItemTypeEnums? filterType)
+        {
+            Player player = playerService.GetPlayer(userId);
+            List<PlayersItems> ownedItems = new();
+            if(filterType != null && Enum.IsDefined(filterType.Value) && !string.IsNullOrEmpty(searchName))
+            {
+                ownedItems = dbContext.PlayersItems
+                .Include(pi => pi.Item)
+                .Where(pi => pi.PlayerId == player.Id && pi.Item.ItemType == filterType && pi.Item.ItemName.Contains(searchName))
+                .ToList();
+            }
+            else if (filterType != null && Enum.IsDefined(filterType.Value))
+            {
+                ownedItems = dbContext.PlayersItems
+                .Include(pi => pi.Item)
+                .Where(pi => pi.PlayerId == player.Id && pi.Item.ItemType == filterType)
+                .ToList();
+            }
+            else if(!string.IsNullOrEmpty(searchName))
+            {
+                ownedItems = dbContext.PlayersItems
+                .Include(pi => pi.Item)
+                .Where(pi => pi.PlayerId == player.Id && pi.Item.ItemName.Contains(searchName))
+                .ToList();
+            }
+            else
+            {
+                ownedItems = dbContext.PlayersItems
+               .Include(pi => pi.Item)
+               .Where(pi => pi.PlayerId == player.Id)
+               .ToList();
+            }
+           
+
+            
+               
+
+            int totalItems = ownedItems.Count;
+            int totalPages = (int)Math.Ceiling(totalItems / (double)pageSize);
+            page = Math.Clamp(page, 1, Math.Max(totalPages, 1));
+
+            List<ShopItemViewModel> shop = ownedItems
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .Select(i => new ShopItemViewModel
+                {
+                    Id = i.Item.Id,
+                    Name = i.Item.ItemName,
+                    BaseCost = i.Item.BaseCost,
+                    CurrentCost = i.Item.BaseCost + (i.Item.StatGrowth * (i.CurrentLevel )),
+                    CurrentLevel = i.CurrentLevel,
+                    MaxLevel = i.Item.MaxLevel,
+                    PrimaryStat = i.Item.PrimaryStat,
+                    PrimaryStatType = i.Item.PrimaryStatType,
+                    SecondaryStat = i.Item.SecondaryStat,
+                    SecondaryStatType = i.Item.SecondaryStatType,
+                    Type = i.Item.ItemType
+                })
+                .ToList();
+            ShopViewModel model = new(shop, page, pageSize, totalPages)
+            {
+
+                Gold = player.Gold,
+                FilterType = filterType,
+                SearchName = searchName
+
+            };
+
+            return model;
+
         }
 
         //TODO make methods for purchasing items and upgrades and upgrading them.

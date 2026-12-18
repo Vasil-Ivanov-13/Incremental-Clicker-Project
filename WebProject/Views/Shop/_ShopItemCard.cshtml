@@ -1,5 +1,5 @@
 ﻿@model ShopItemViewModel
-
+@using ViewModels.Shop
 
 <div class="card h-100">
     <div class="card-header">Item</div>
@@ -12,9 +12,13 @@
         }
         <li class="list-group-item">@Html.DisplayNameFor(m => m.BaseCost) @Model.BaseCost</li>
     </ul>
+
     <div class="card-footer">
-        <form asp-controller="Shop" asp-action="BuyItem" asp-route-itemId="@Model.Id" method="post" class="d-inline"
+        <form asp-controller="Shop" asp-action="BuyItem"  method="post" class="d-inline"
+            
               onsubmit="return confirm('Buy this?');">
+            <input type="hidden" name="type" value="@Model.Type" />
+            <input type="hidden" name="itemId" value="@Model.Id" />
             <button type="submit" class="btn btn-sm btn-primary">Buy</button>
         </form>
     </div>

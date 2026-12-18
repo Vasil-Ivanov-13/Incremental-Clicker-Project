@@ -102,7 +102,8 @@ namespace WebProject.Services
 
             return inventoryViewModel;
         }
-        
+
+
 
         public ShowPlayerViewModel GetEquippedPlayerStats(Player player)
         {

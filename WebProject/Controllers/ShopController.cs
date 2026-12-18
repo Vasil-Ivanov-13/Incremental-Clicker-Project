@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using ViewModels.Shop;
 using WebProject.Data.Enums;
 using WebProject.Services;
 using WebProject.Services.Interfaces;
@@ -70,7 +71,19 @@ namespace WebProject.Controllers
 
         }
 
+        [Authorize]
+        [HttpGet]
+        public IActionResult ItemUpgrades(string? search, ItemTypeEnums? type, int page = 1)
+        {
+            if (!playerService.UserHasCharacter(UserId))
+            {
+                return RedirectToAction("CreatePlayer", "Player");
+            }
 
+            ShopViewModel model = shopService.GetOwnedItems(UserId, page, PageSize, search, type);
+            
+            return View(model);
+        }
 
     }
 }

@@ -1,0 +1,33 @@
+﻿@model ShopItemViewModel
+@using ViewModels.Shop
+
+<div class="card h-100">
+    <div class="card-header">@Model.Type.ToString()</div>
+
+    <ul class="list-group list-group-flush">
+        <li class="list-group-item">@Html.DisplayNameFor(m => m.Name) @Model.Name</li>
+        <li class="list-group-item">@Model.PrimaryStatType.ToString(): @Model.PrimaryStat</li>
+        @if (Model.SecondaryStatType != null)
+        {
+            <li class="list-group-item">@Model.SecondaryStatType.ToString(): @Model.SecondaryStat</li>
+        }
+        @if (Model.CurrentLevel != Model.MaxLevel)
+        {
+            <li class="list-group-item">Level: @Model.CurrentLevel.ToString()/@Model.MaxLevel</li>
+            <li class="list-group-item">Price: @Model.CurrentCost gold</li>
+        }
+        else
+        {
+            <li class="list-group-item">Level : Maxed out</li>
+        }
+    </ul>
+
+    <div class="card-footer">
+        <form asp-controller="Shop" asp-action="UpgradeItem" method="post" class="d-inline"
+              onsubmit="return confirm('Upgrade this item?');">
+            <input type="hidden" name="type" value="@Model.Type" />
+            <input type="hidden" name="itemId" value="@Model.Id" />
+            <button type="submit" class="btn btn-sm btn-primary">Upgrade</button>
+        </form>
+    </div>
+</div>

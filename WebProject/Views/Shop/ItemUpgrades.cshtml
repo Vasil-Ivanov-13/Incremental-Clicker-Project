@@ -1,0 +1,77 @@
+﻿@model ShopViewModel
+@using ViewModels.Shop
+@using WebProject.Data.Enums
+<div class="container">
+    <div class="text-center">
+        <div>
+            <h1>Welcome to the Forge!</h1>
+            <p>Your current gold: @Model.Gold</p>
+            <form method="get" asp-action="ItemUpgrades" class="row g-2 justify-content-center mb-4">
+                <div class="col-md-4">
+                    <input type="text" name="search" value="@Model.SearchName"
+                           class="form-control" placeholder="Search by name..." />
+                </div>
+                <div class="col-md-3">
+                    
+                        <select name="type" class="form-select">
+                            <option value="">All types</option>
+                            @foreach (var t in Enum.GetValues<ItemTypeEnums>())
+                            {
+                                <option value="@t" selected="@(Model.FilterType == t)">@t</option>
+                            }
+                        </select>
+                        <option value="">All types</option>
+                    
+                </div>
+                <div class="col-auto">
+                    <button type="submit" class="btn btn-primary">Filter</button>
+                    <a asp-action="ItemUpgrades" class="btn btn-outline-secondary">Clear</a>
+                </div>
+            </form>
+        </div>
+        @if (!Model.Items.Any())
+        {
+            <p>You own nothing of the sort, or maybe nothing at all.</p>
+        }
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+
+            @foreach (ShopItemViewModel i in Model.Items)
+            {
+                <div class="col">
+                    <partial name="_UpgradeItemCard" model="i" />
+                </div>
+            }
+
+        </div>
+        @if (Model.PageCount > 1)
+        {
+            <nav>
+                <ul class="pagination justify-content-center">
+                    <li class="page-item @(Model.Page == 1 ? "disabled" : "")">
+                        <a class="page-link" asp-action="ItemUpgrades"
+                           asp-route-search="@Model.SearchName"
+                           asp-route-type="@Model.FilterType"
+                           asp-route-page="@(Model.Page - 1)">Previous</a>
+                    </li>
+
+                    @for (int p = 1; p <= Model.PageCount; p++)
+                    {
+                        <li class="page-item @(p == Model.Page ? "active" : "")">
+                            <a class="page-link" asp-action="ItemUpgrades"
+                               asp-route-search="@Model.SearchName"
+                               asp-route-type="@Model.FilterType"
+                               asp-route-page="@p">@p</a>
+                        </li>
+                    }
+
+                    <li class="page-item @(Model.Page == Model.PageCount ? "disabled" : "")">
+                        <a class="page-link" asp-action="ItemUpgrades"
+                           asp-route-search="@Model.SearchName"
+                           asp-route-type="@Model.FilterType"
+                           asp-route-page="@(Model.Page + 1)">Next</a>
+                    </li>
+                </ul>
+            </nav>
+        }
+    </div>
+</div>

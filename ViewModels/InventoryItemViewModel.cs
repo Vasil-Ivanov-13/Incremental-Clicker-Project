@@ -9,6 +9,8 @@ namespace WebProject.ViewModels
         [Display(Name = "Name")]
         public string Name { get; set; } = null!;
 
+        public int Id { get; set; }
+
         public ItemTypeEnums ItemType { get; set; }
 
         [Display(Name = "Primary Stat")]
