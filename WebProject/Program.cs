@@ -68,6 +68,7 @@ namespace WebProject
                 app.UseExceptionHandler("/Home/Error");
                 app.UseHsts();
             }
+            app.UseStatusCodePagesWithReExecute("/Error/StatusCode", "?code={0}");
 
             app.UseHttpsRedirection();
             app.UseStaticFiles();
