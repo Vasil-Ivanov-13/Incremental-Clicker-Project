@@ -23,7 +23,7 @@
     </ul>
 
     <div class="card-footer">
-        <form asp-controller="Shop" asp-action="UpgradeItem" method="post" class="d-inline"
+        <form asp-controller="Shop" asp-action="ItemUpgrades" method="post" class="d-inline"
               onsubmit="return confirm('Upgrade this item?');">
             <input type="hidden" name="type" value="@Model.Type" />
             <input type="hidden" name="itemId" value="@Model.Id" />

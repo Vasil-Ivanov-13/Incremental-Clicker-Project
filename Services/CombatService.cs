@@ -19,136 +19,124 @@ namespace WebProject.Services
         }
         public List<string> CombatLoop(string userId)
         {
-            
+
             List<string> resultStringList = new List<string>();
             Player currentPlayer = playerService.GetPlayer(userId);
-            
-            
+
+
             ShowPlayerViewModel equippedPlayer = itemHelper.GetEquippedPlayerStats(currentPlayer);
 
             int playerHitpoints = equippedPlayer.Health;
             int playerStrength = equippedPlayer.Strength;
             int playerDamage = equippedPlayer.BaseDamage;
             int playerExperience = equippedPlayer.Experience;
+            int playerDamageReduction = equippedPlayer.DamageReduction;
             int playerLevel = equippedPlayer.Level;
             // Taking inventory of the best player items' stats for combat calculations.
             //TODO add upgrades in a similar way and think about moving this process to a helper method.
             //check if there is an enemy at all.
 
 
-            if (dbContext.Enemies.Any(e => e.IsAlive))
+
+            //Player stats start                
+
+            //Player stats end
+
+
+            //Enemy stats start
+
+            resultStringList.Add("No enemy available for combat. Going deeper...");
+
+            Enemy currentEnemy = GenerateEnemy(playerLevel);
+
+            int enemyHitpoints = currentEnemy.Hitpoints;
+
+            int enemyLevel = currentEnemy.Level;
+
+            int enemyDamage = currentEnemy.DamagePoints;
+
+            //Enemy stats end
+
+            //Combat loop start
+            int playerInstanceDamage = 0;
+
+            while (true)
             {
-                //Player stats start                
-                
-                //Player stats end
 
 
-                //Enemy stats start
+                playerInstanceDamage = playerDamage + PlayerDealDamage(playerStrength);
 
-                Enemy currentEnemy = dbContext.Enemies
-                    .Where(e => e.IsAlive)
-                    .OrderBy(e => e.Id)
-                    .First();
+                enemyHitpoints -= playerInstanceDamage;
+
+                resultStringList.Add($"Enemy was dealt {playerInstanceDamage} damage by {currentPlayer.Name}.");
 
 
-                int enemyHitpoints = currentEnemy.Hitpoints;
-                
-                int enemyLevel = currentEnemy.Level;
-                
-                int enemyDamage = currentEnemy.DamagePoints;
-
-                //Enemy stats end
-
-                //Combat loop start
-                int playerInstanceDamage = 0;
-
-                while (true)
+                if (enemyHitpoints <= 0)
                 {
-                    
-                    
-                    playerInstanceDamage = playerDamage + PlayerDealDamage(playerStrength);
-                    
-                    enemyHitpoints -= playerInstanceDamage;
+                    //enemy dead, add xp, gold, loot, etc
 
-                    resultStringList.Add($"Enemy was dealt {playerInstanceDamage} damage by {currentPlayer.Name}.");
-                    
+                    currentEnemy.IsAlive = false;
 
-                    if (enemyHitpoints <= 0)
+
+                    currentPlayer.Experience += (enemyLevel * 3);
+                    playerExperience += (enemyLevel * 3); // updating local 
+
+                    currentPlayer.Gold += (enemyLevel * 10);
+                    resultStringList.Add($"Foe vanquished!");
+                    dbContext.Enemies.RemoveRange();
+
+                    if (currentPlayer.Experience >= currentPlayer.Level * 10)
                     {
-                        //enemy dead, add xp, gold, loot, etc
+                        currentPlayer.Experience = playerExperience - (currentPlayer.Level * 10);
+                        currentPlayer.Hitpoints += 10 * playerLevel;
+                        currentPlayer.Level += 1;
 
-                        currentEnemy.IsAlive = false;
+                        playerLevel += 1; // updating local
 
 
-                        currentPlayer.Experience += (enemyLevel * 3);
-                        playerExperience += (enemyLevel * 3); // updating local 
 
-                        currentPlayer.Gold += (enemyLevel * 10);
-                        resultStringList.Add($"Foe vanquished!");
 
-                        if (currentPlayer.Experience >= currentPlayer.Level * 10)
-                        {
-                            currentPlayer.Experience = playerExperience - (currentPlayer.Level * 10);
-                            currentPlayer.Hitpoints += 10 * playerLevel;
-                            currentPlayer.Level += 1;
+                        resultStringList.Add($"{currentPlayer.Name} leveled up to level {playerLevel}!");
+                        resultStringList.Add($"{currentPlayer.Name}'s stats increased!");
 
-                            playerLevel += 1; // updating local
-                           
-                            
 
-                            
-                            resultStringList.Add($"{currentPlayer.Name} leveled up to level {playerLevel}!");
-                            resultStringList.Add($"{currentPlayer.Name}'s stats increased!");
-
-                            
-
-                        }
-
-                        dbContext.SaveChanges();
-
-                        return resultStringList;
 
                     }
 
-                    playerHitpoints -= enemyDamage;
-                    resultStringList.Add($"{currentPlayer.Name} was dealt {enemyDamage} damage by the enemy.");
-                    if (playerHitpoints <= 0)
-                    {
-                        resultStringList.Add($"{currentPlayer.Name} was nearly killed...");
-                        currentPlayer.Gold += (enemyLevel);
-                        resultStringList.Add($"{currentPlayer.Name} managed to escape.");
-                        //player dead, less gold, no xp, message
-                        dbContext.SaveChanges();
-                        return resultStringList;
-                    }
+                    dbContext.SaveChanges();
 
-
+                    return resultStringList;
 
                 }
-
-                //Combat loop end
-
-            }
-            else
-            {
-                resultStringList.Add("No enemy available for combat. Going deeper...");
-
-                dbContext.Enemies.RemoveRange(dbContext.Enemies);
-                for (int i = 0; i < 3; i++)
+                int damageTaken = enemyDamage - Random.Shared.Next(0, playerDamageReduction);
+                if (damageTaken < 0)
                 {
-                   Enemy enemy = GenerateEnemy(playerLevel, i);
-                    dbContext.Enemies.Add(enemy);
-
-
+                    damageTaken = 0;
+                }
+                playerHitpoints -= damageTaken;
+                resultStringList.Add($"{currentPlayer.Name} was dealt {enemyDamage} damage by the enemy.");
+                if (playerHitpoints <= 0)
+                {
+                    resultStringList.Add($"{currentPlayer.Name} was nearly killed...");
+                    currentPlayer.Gold += (enemyLevel);
+                    resultStringList.Add($"{currentPlayer.Name} managed to escape.");
+                    //player dead, less gold, no xp, message
+                    dbContext.Enemies.RemoveRange();
+                    dbContext.SaveChanges();
+                    return resultStringList;
                 }
 
-                dbContext.SaveChanges();
 
-                return resultStringList;
+
             }
 
-            
+            //Combat loop end
+
         }
+
+
+
+
         private int PlayerDealDamage(double strength)
         {
             int damage = 0;
@@ -162,13 +150,13 @@ namespace WebProject.Services
             return damage;
         }
 
-        private Enemy GenerateEnemy(double playerLevel, double iterator)
+        private Enemy GenerateEnemy(double playerLevel)
         {
-            int enemyLevel = Random.Shared.Next(1, (int)(playerLevel + iterator));
+            int enemyLevel = Random.Shared.Next(1, (int)(playerLevel + 2));
             Enemy genEnemy = new()
             {
                 Level = enemyLevel,
-                DamagePoints = enemyLevel * 3,
+                DamagePoints = enemyLevel * 2,
                 Hitpoints = 10 + enemyLevel * 20,
                 IsAlive = true,
 

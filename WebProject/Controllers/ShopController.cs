@@ -1,7 +1,9 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using Data.Enums;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using ViewModels.Shop;
 using WebProject.Data.Enums;
+using WebProject.Data.Models;
 using WebProject.Services;
 using WebProject.Services.Interfaces;
 using WebProject.ViewModels;
@@ -84,6 +86,34 @@ namespace WebProject.Controllers
             
             return View(model);
         }
+        [Authorize]
+        [ValidateAntiForgeryToken]
+        [HttpPost]
+        public IActionResult ItemUpgrades(int itemId, string? search, ItemTypeEnums? type, int page = 1)
+        {
+            UpgradeItemResult result = shopService.UpgradeItem(UserId, itemId);
+            switch (result)
+            {
+                case UpgradeItemResult.Success:
+                    TempData["SuccessMessage"] = "Item Upgraded successfully!";
+                    break;
+                case UpgradeItemResult.NotEnoughGold:
+                    TempData["ErrorMessage"] = "Not enough gold.";
+                    break;
+                case UpgradeItemResult.ItemNotFound:
+                    TempData["ErrorMessage"] = "Item not found.";
+                    break;
+                case UpgradeItemResult.MaxLevelReached:
+                    TempData["ErrorMessage"] = "Item already maxed out.";
+                    break;
+                default:
+                    break;
+            }
+            
 
+            ShopViewModel model = shopService.GetOwnedItems(UserId, page, PageSize, search, type);
+
+            return View(model);
+        }
     }
 }

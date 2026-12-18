@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Razor.TagHelpers;
 using Microsoft.EntityFrameworkCore;
 using System.Diagnostics;
+using ViewModels.Shop;
 using ViewModels.Upgrades;
 using WebProject.Data.Enums;
 using WebProject.Data.Models;
@@ -44,7 +45,7 @@ namespace WebProject.Services
                     BaseCost = upg.StatUpgrade.BaseCost,
                     CostGrowth = upg.StatUpgrade.CostGrowth,
                     StatGrowth = upg.StatUpgrade.UpgradeValue,
-                    CurrentCost = upg.StatUpgrade.BaseCost + (upg.CurrentLevel * upg.StatUpgrade.CostGrowth),
+                    CurrentCost = upg.StatUpgrade.BaseCost + ((upg.CurrentLevel - 1) * upg.StatUpgrade.CostGrowth),
                     StatFinalValue = ((upg.CurrentLevel - 1) * upg.StatUpgrade.UpgradeValue),
 
                 };
@@ -63,14 +64,14 @@ namespace WebProject.Services
                 InventoryItemViewModel? itemToAdd = dbContext.PlayersItems
                 .Where(pi => pi.PlayerId == player.Id && pi.Item.ItemType == itemEnum)
                 .OrderByDescending(pi => (
-                 (pi.Item.PrimaryStat + pi.Item.SecondaryStat) * (pi.Item.StatGrowth * pi.CurrentLevel + 1.0)// ex stat growth 10% per lvl, 30% at 3 + 1 = 1.3 by total stats
+                 ((pi.Item.PrimaryStat) * (pi.Item.StatGrowth * pi.CurrentLevel + 1.0)) + pi.Item.SecondaryStat
                  ))
                 .Select(pi => new InventoryItemViewModel
                 {
                     Name = pi.Item.ItemName,
                     ItemType = pi.Item.ItemType,
                     ItemPrimaryStat = pi.Item.PrimaryStat + (pi.Item.StatGrowth * (pi.CurrentLevel - 1)),
-                    ItemSecondaryStat = pi.Item.SecondaryStat + (pi.Item.StatGrowth * (pi.CurrentLevel - 1)),
+                    ItemSecondaryStat = pi.Item.SecondaryStat,
                     CurrentLevel = pi.CurrentLevel,
                     MaxLevel = pi.Item.MaxLevel,
                     PrimaryStatType = pi.Item.PrimaryStatType,
@@ -155,23 +156,23 @@ namespace WebProject.Services
                     default:
                         break;
                 }
-                switch (item.SecondaryStatType)
-                {
-                    case StatEnums.Hitpoints:
-                        baseHealthIncrease += item.ItemSecondaryStat;
-                        break;
-                    case StatEnums.BaseDamage:
-                        baseDamageIncrease += item.ItemSecondaryStat;
-                        break;
-                    case StatEnums.Strength:
-                        baseStrengthIncrease += item.ItemSecondaryStat;
-                        break;
-                    case StatEnums.DamageReduction:
-                        baseDamageReductionIncrease += item.ItemSecondaryStat;
-                        break;
-                    default:
-                        break;
-                }
+            //    switch (item.SecondaryStatType)
+            //    {
+            //        case StatEnums.Hitpoints:
+            //            baseHealthIncrease += item.ItemSecondaryStat;
+            //            break;
+            //        case StatEnums.BaseDamage:
+            //            baseDamageIncrease += item.ItemSecondaryStat;
+            //            break;
+            //        case StatEnums.Strength:
+            //            baseStrengthIncrease += item.ItemSecondaryStat;
+            //            break;
+            //        case StatEnums.DamageReduction:
+            //            baseDamageReductionIncrease += item.ItemSecondaryStat;
+            //            break;
+            //        default:
+            //            break;
+            //    }
 
             }
 
@@ -190,11 +191,35 @@ namespace WebProject.Services
 
             return equippedPlayer;
         }
-            
-        public Item GetItemById(int itemId)
+
+        public ShopItemViewModel GetItemById(Player player, int itemId)
         {
-            Item item = dbContext.Items.FirstOrDefault(i => i.Id == itemId);
-            return item;
+            var item = dbContext.PlayersItems
+                .Include(pi => pi.Item)
+                .Where(pi => pi.PlayerId == player.Id && pi.ItemId == itemId)
+                
+                .FirstOrDefault();
+            if(item == null)
+            {
+                return null;
+            }
+            ShopItemViewModel itemFound = new ShopItemViewModel
+            {
+                Id = item.Item.Id,
+                Name = item.Item.ItemName,
+                BaseCost = item.Item.BaseCost,
+                PrimaryStat = item.Item.PrimaryStat + ((item.CurrentLevel - 1) * item.Item.StatGrowth),
+                PrimaryStatType = item.Item.PrimaryStatType,
+                SecondaryStat = item.Item.SecondaryStat,
+                SecondaryStatType = item.Item.SecondaryStatType,
+                CurrentCost = item.Item.BaseCost + (item.Item.StatGrowth * (item.CurrentLevel)),
+                CurrentLevel = item.CurrentLevel,
+                MaxLevel = item.Item.MaxLevel,
+                Type = item.Item.ItemType
+            };
+
+            return itemFound;
+          
         }
 
         public ViewUpgradeViewModel GetPlayerUpgradeById(Player player, int upgradeId)
